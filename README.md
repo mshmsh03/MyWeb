@@ -3,9 +3,9 @@
 Personal portfolio site for Mustafa Deari Ahmed, Computer Engineering
 student — software & hardware.
 
-> **Work in progress:** the redesign on this branch is part-way through. Before
-> changing anything, read [`docs/HANDOFF.md`](docs/HANDOFF.md): where the work
-> stands, the rules it follows and what to do next.
+> The redesign ("The Bench") has been live since 2026-10-13. Before changing
+> anything, read [`docs/HANDOFF.md`](docs/HANDOFF.md): the rules the site
+> follows, how to check it and what is waiting on the owner.
 
 **Live:** https://mshmsh03.github.io/MyWeb/
 
