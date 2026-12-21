@@ -188,6 +188,11 @@
   html[data-motion="on"] {
     scroll-behavior: smooth;
   }
+  /* Tab goes straight to the next control. A glide towards it can be cut short
+     by an exhibit loading on the way, which left the control off the screen. */
+  html[data-motion="on"]:has(:focus-visible) {
+    scroll-behavior: auto;
+  }
   body {
     font-size: 1.0625rem;
     line-height: 1.6;
