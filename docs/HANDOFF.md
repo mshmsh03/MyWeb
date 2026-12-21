@@ -1,9 +1,10 @@
 # Handoff
 
-## The Showroom (2026-12-22): built on a branch, not live
+## The Showroom (2026-12-22): live
 
-- Branch `redesign/showroom`, cut from `main` at f66a35d. Local only: not
-  pushed, not merged. It goes live when the owner says so.
+- Published from `main` on 2026-12-22, on the owner's word. The Bench ended at
+  f66a35d. To go back to it: `git revert --no-edit f66a35d..HEAD` (with no other
+  work on top), then push `main`.
 - What it is: `DESIGN.md`. Why, and what was turned down: `docs/decisions.md`.
 - Everything below this section was written for the Bench. The rules, the way
   to build and check, and the notes on history, offline and speed still hold.
