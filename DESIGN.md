@@ -7,8 +7,6 @@ colors:
   sun-floor: "#e6c90f"
   orange: "#ff6a2b"
   orange-floor: "#f25d1f"
-  green: "#37ab7e"
-  green-floor: "#309c72"
   mint: "#cfe3da"
   ink: "#14191a"
   ink-soft: "#4a5753"
@@ -16,7 +14,6 @@ colors:
   action-lit: "#333d3f"
   shell: "#fbfcfa"
   marker: "#f2d24b"
-  pcb: "#2c6a55"
 rounded:
   part: "8px"
   card: "14px"
@@ -26,9 +23,9 @@ rounded:
 
 ## Overview
 
-**The Showroom.** The first screen works like choosing a car: the name fills the width, one large device stands in front of it, and a strip along the foot chooses between three. Choosing one changes the device, the words, and the colour of the whole screen. Each service keeps its colour down the page, where its working exhibit stands on it.
+**The Showroom.** The first screen works like choosing a car: the name fills the width, one large device stands in front of it, and a strip along the foot chooses between two. Choosing one changes the device, the words, and the colour of the whole screen. Each service keeps its colour down the page, where its working exhibit stands on it.
 
-- One device at a time, large. Never three small ones in a row as the main picture.
+- One device at a time, large. Never a row of small ones as the main picture.
 - Colour is the ground, not decoration: a section is one flat colour from edge to edge.
 - Devices are pale, built from ordinary elements with CSS 3D transforms, and their screens are real HTML.
 - Work is shown as large pictures of the work.
@@ -46,16 +43,15 @@ A section names its ground with a class (`app/globals.css`); everything inside t
 | paper `#f7f8f5` (no class) | Projects, plain bands | 16.6 | 7.1 | 15.2 |
 | `.on-sun` `#f4d925` | Websites; About; 404 and offline | 12.5 | 7.7 | 10.8 |
 | `.on-orange` `#ff6a2b` | Point of sale; the Qasa page | 6.2 | 5.9 | 5.4 |
-| `.on-green` `#37ab7e` | Hardware | 6.2 | 5.8 | 5.2 |
 | `.on-mint` `#cfe3da` | The request; Contact | 13.2 | 7.0 | 11.8 |
 
 The numbers are computed contrast ratios; text needs 4.5. Each ground also sets a floor (one shade down, what a device stands on), a line, a soft ink and the tint of its shadows. `.ground` paints the colour; the `.on-*` class chooses it.
 
-Device colours do not change with the ground: `graphite`, `signal` (orange, inside a device's screen), `marker` (yellow), `pcb`, `screen`, `bubble`, and the pale shell (`#fbfcfa` top, `#eceeeb` front, `#dfe3df` side).
+Device colours do not change with the ground: `graphite`, `signal` (orange, inside a device's screen), `marker` (yellow), `screen`, `bubble`, and the pale shell (`#fbfcfa` top, `#eceeeb` front, `#dfe3df` side).
 
 **The Whole Ground Rule.** A colour covers a section or a card, never a stripe, a badge or a glow. No gradients on a ground.
 
-**The Service Colour Rule.** Yellow is websites, orange is point of sale, green is hardware, everywhere they appear. A new service needs a new ground, with its contrast computed first.
+**The Service Colour Rule.** Yellow is websites, orange is point of sale, everywhere they appear. A new service needs a new ground, with its contrast computed first. The green that was hardware's until 2026-12-22 (`#37ab7e`, floor `#309c72`, ink 6.2, soft ink `#0d211a` 5.8) is free.
 
 ## Typography
 
@@ -86,9 +82,9 @@ The column is at most 1312px, with gutters of 20px, 32px from 640px and 64px fro
 - **Chips and choices:** outlined in ink; chosen is filled graphite with a tick.
 - **The strip:** a radio group, so arrow keys work and it needs no script. The device on show has the graphite tile. `:has()` turns the choice into the ground and the device; without `:has()` the first device stays and the strip is hidden.
 - **Work cards** (`components/WorkCards.jsx`): one per job with a real picture, on a ground, radius 14px, the picture running off the foot of the card. Jobs without a picture are lines in a ruled list on Projects.
-- **Exhibits:** the site viewer, the till and the teardown, each in a pale shell on its service's ground. Each loads its code only when it is near the screen.
+- **Exhibits:** the site viewer and the till, each in a pale shell on its service's ground. Each loads its code only when it is near the screen.
 - **Request:** a form on mint beside a phone that shows the message as it is written.
-- **Focus:** a 3px graphite ring on every control; white on the dark footer.
+- **Focus:** a 3px graphite ring on every control; white on the dark footer. The page jumps to a control reached by keyboard and glides only for a mouse or a finger.
 
 Shadows belong to devices and pictures only, tinted by the ground (`--shadow-device`). Cards and sections are flat.
 

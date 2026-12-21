@@ -1,5 +1,28 @@
 # Handoff
 
+## Hardware repair removed, client pictures renewed (2026-12-22)
+
+- On the branch `remove-hardware`, not published until the owner says so.
+- What went and why: `docs/decisions.md`. Wherever this file says three devices
+  or teardown below, read two, and none.
+- Both client sites had changed since October, so their 12 screenshots were
+  taken again on 2026-12-22, and the marks in
+  `components/exhibits/viewer/sites.js` were moved to fit. When a client site
+  changes, do both. The page is captured at 1440x900 and 390x844, at 2x.
+- The page now jumps to a control reached by keyboard (`app/globals.css`). It
+  used to glide, and an exhibit loading on the way could stop it short, with
+  the control off the screen.
+
+**Checked.** 32 tests (the teardown had 5 of the 37), the build, 172/173/174KB
+of JavaScript on the home page (en/ar/ku) of 200KB. Every button, link and Tab
+stop, and automatic accessibility rules, with no failure: home in all three
+languages, About and Qasa (en), Contact (ku), Projects (ar). Looked at in Chrome: home
+at 1440 and 390px, Projects cards at 1024, 1280 and 1440px, About and Contact
+at 1440px, Contact at 390px.
+
+**Not checked.** The same as below: Firefox, Safari, a real phone, a screen
+reader by ear, the loading time on a slow phone.
+
 ## The Showroom (2026-12-22): live
 
 - Published from `main` on 2026-12-22, on the owner's word. The Bench ended at
@@ -85,7 +108,7 @@ follows), then `README.md` and `DEPLOY.md`.
 | 1 Bench and request builder | Done, look approved by the owner |
 | 2 Live till | Done |
 | 3 Site viewer | Done |
-| 4 Teardown | Done (repairs text: only "diagnosis, part replacement and maintenance" until the owner confirms more) |
+| 4 Teardown | Done; removed on 2026-12-22 with the hardware service |
 | 5 Projects, Qasa, About, Contact, 404 | Done, reviewed, approved by the owner |
 | 6 Section 7 features | Done, approved by the owner |
 | 7 Checks, rewrite DESIGN.md, correct PRODUCT.md | Done and recorded; the home page's largest paint is at the 2.5s limit (see "Step 7: the checks") |
@@ -527,7 +550,6 @@ checks the JavaScript limit; it deploys only from `main`.
   picture descriptions in the `preview` copy slot, and the offline page words
   in the `offline` slot). Approved already: the lamp's name, "المصباح" /
   "چرا", and the command menu's words (the `menu` slot in each copy file).
-- The repairs he actually does, for the teardown.
 - Real pictures of the print work and the Chrispy screens; client quotes.
 - Whether the footer motto stays in English on Arabic and Kurdish pages.
 - Latin words inside Arabic and Kurdish sentences ("Qasa", "Excel", "(POS)")
