@@ -211,18 +211,12 @@
   perspective: calc(1150px * var(--s));
   perspective-origin: 50% 0%;
 }
+/* Drawn small, a device is scaled in depth as well as in width and height:
+   at this size the perspective would otherwise bend it. */
 .show-mini .dev {
   --floor: 0px;
-}
-/* In a tile each is drawn to the tile's height, so none is cut off. */
-.show-mini:has(.dev-laptop) {
-  --fit: 0.74;
-}
-.show-mini:has(.dev-till) {
-  --fit: 0.72;
-}
-.show-mini:has(.dev-tower) {
-  --fit: 0.34;
+  --k: calc(var(--s) * 0.88);
+  transform: translateY(var(--lift, 0px)) scale3d(var(--k), var(--k), var(--k));
 }
 @media (hover: hover) {
   .show-tile:hover .show-mini .dev {
@@ -264,15 +258,6 @@
     font-size: 1.15rem;
     letter-spacing: -0.01em;
     font-variation-settings: 'wdth' 112;
-  }
-  .show-mini:has(.dev-laptop) {
-    --fit: 0.9;
-  }
-  .show-mini:has(.dev-till) {
-    --fit: 0.8;
-  }
-  .show-mini:has(.dev-tower) {
-    --fit: 0.64;
   }
   .show-mini {
     --s: 0.3;
