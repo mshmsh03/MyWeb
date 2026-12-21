@@ -29,13 +29,13 @@ export const SITES = [
     marks: {
       desktop: {
         en: { work: [146, 70], languages: [1030, 66], client: [560, 212] },
-        ar: { work: [1054, 70], languages: [172, 66], client: [395, 215] },
+        ar: { work: [1054, 70], languages: [172, 66], client: [592, 212] },
         ku: { work: [1054, 70], languages: [170, 66], client: [370, 215] },
       },
       phone: {
-        en: { work: [110, 162], languages: [685, 152], client: [618, 462] },
-        ar: { work: [670, 162], languages: [96, 152], client: [92, 472] },
-        ku: { work: [670, 162], languages: [96, 152], client: [360, 662] },
+        en: { work: [110, 172], languages: [672, 152], client: [618, 462] },
+        ar: { work: [670, 172], languages: [106, 152], client: [345, 472] },
+        ku: { work: [670, 172], languages: [106, 152], client: [270, 468] },
       },
     },
   },
@@ -56,14 +56,14 @@ export const SITES = [
     // the firm's line of work.
     marks: {
       desktop: {
-        en: { hosting: [480, 80], languages: [1020, 80], client: [615, 230] },
-        ar: { hosting: [600, 80], languages: [180, 80], client: [490, 240] },
-        ku: { hosting: [700, 80], languages: [180, 80], client: [582, 235] },
+        en: { hosting: [440, 80], languages: [1020, 80], client: [694, 248] },
+        ar: { hosting: [616, 80], languages: [180, 80], client: [640, 256] },
+        ku: { hosting: [700, 80], languages: [180, 80], client: [500, 253] },
       },
       phone: {
-        en: { languages: [522, 158], hosting: [693, 158], client: [500, 525] },
-        ar: { languages: [259, 158], hosting: [88, 158], client: [182, 462] },
-        ku: { languages: [259, 158], hosting: [88, 158], client: [305, 558] },
+        en: { languages: [522, 158], hosting: [693, 158], client: [440, 598] },
+        ar: { languages: [259, 158], hosting: [88, 158], client: [172, 462] },
+        ku: { languages: [259, 158], hosting: [88, 158], client: [195, 571] },
       },
     },
   },

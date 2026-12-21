@@ -69,17 +69,19 @@ export default function WorkCards({ lang, t, level = 3, morph = false, first = f
               )}
             </div>
             {/* The picture runs off the foot of its card, like a window
-                taller than the space it is in. */}
+                taller than the space it is in. Side by side, a website's is
+                also cut at the end, just past its headline: the height
+                follows the window so that stays true as the card narrows. */}
             <div
               data-frame={morph && j.page ? true : undefined}
-              className={`mt-6 overflow-hidden rounded-t-part shadow-(--shadow-device) ${wide ? 'lg:mt-0 lg:h-[440px] lg:min-w-0 lg:flex-1' : 'lg:mt-auto lg:h-[370px]'}`}
+              className={`mt-6 overflow-hidden rounded-t-part shadow-(--shadow-device) ${wide ? 'lg:mt-0 lg:h-[440px] lg:min-w-0 lg:flex-1' : 'lg:mt-auto lg:h-[25vw] lg:max-h-[370px]'}`}
             >
               <Picture
                 j={j}
                 lang={lang}
                 alt={c.alt}
                 first={first && i === 0}
-                className={`block h-auto w-full ${wide ? '' : 'lg:h-full lg:object-cover lg:object-top ltr:lg:object-left-top rtl:lg:object-right-top'}`}
+                className={`block h-auto w-full ${wide ? '' : 'lg:h-full lg:object-cover ltr:lg:object-[12%_0] rtl:lg:object-[88%_0]'}`}
               />
             </div>
           </>
