@@ -21,6 +21,12 @@ Chrome: home at 360, 390, 1366 and 1440px (en, ku) and 768px (ar); the other
 pages at 1440px, Projects (ar) and About (ku) at 360px; the 404 and the Kurdish
 offline page.
 
+**Launch check of the built folder.** The 15 real pages have no failure. The 15
+failures it lists are on the redirect pages (`index`, `about`, `projects`,
+`contact`), the 404 and the offline pages: `noindex` on purpose, no viewport on
+a page that only forwards, and no `lang` on the framework's own unused 404. The
+Bench has the same ones.
+
 **Not checked.** Firefox, Safari, a real phone, a screen reader by ear, and the
 loading time on a slow phone (the Bench stood at the 2.5s limit).
 
