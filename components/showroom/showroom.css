@@ -51,7 +51,7 @@
 /* On a narrow phone the line shrinks a little before it breaks. */
 .show-role {
   margin: 0;
-  font-size: clamp(0.75rem, 4.1cqi, 0.98rem);
+  font-size: clamp(0.75rem, 3.85cqi, 0.98rem);
   font-weight: 600;
 }
 /* The first name set to the width of the column: 6.17 is its width, tracking
@@ -222,7 +222,7 @@
   --fit: 0.72;
 }
 .show-mini:has(.dev-tower) {
-  --fit: 0.42;
+  --fit: 0.34;
 }
 @media (hover: hover) {
   .show-tile:hover .show-mini .dev {
