@@ -10,7 +10,6 @@ import {
   Lead,
   Name,
   PageTitle,
-  RULE_TOP,
   RuledList,
   RuledRow,
   TextLink,
@@ -27,7 +26,7 @@ export default function Qasa({ lang, t }) {
 
   return (
     <>
-      <Band rule={false} className="!pt-6 !pb-12">
+      <Band ground="on-orange" className="!pt-6">
         <TextLink href={pagePath(lang, 'projects')} className="mb-4">
           <Icon name="arrow" className="-scale-x-100 rtl:scale-x-100" />
           {t.projects.title}
@@ -36,7 +35,7 @@ export default function Qasa({ lang, t }) {
         <PageTitle>
           <span className="ltr-fixed">Qasa POS</span>
         </PageTitle>
-        <p className="label mt-4 mb-0 !text-[0.95rem] text-chalk rtl:!text-[1.05rem]">{q.role}</p>
+        <p className="m-0 mt-4 text-[1.2rem] font-bold">{q.role}</p>
         <Lead className="mt-5">{q.lead}</Lead>
         {/* The till's screen is where the screenshot on Projects lands. */}
         <PageMorph name="qasa" to={BASE_PATH + pagePath(lang, 'projects')} className="mt-10 sm:mt-14">
@@ -50,7 +49,7 @@ export default function Qasa({ lang, t }) {
         <RuledList>
           {q.facts.map(([label, value, machine]) => (
             <RuledRow key={label} term={label}>
-              <span className={machine ? 'ltr-fixed text-chalk' : 'text-chalk'}>{value}</span>
+              <span className={machine ? 'ltr-fixed text-ink' : 'text-ink'}>{value}</span>
             </RuledRow>
           ))}
         </RuledList>
@@ -72,7 +71,7 @@ export default function Qasa({ lang, t }) {
           <DeviceScreen src={mirror.src} width={mirror.width} height={mirror.height} alt={q.rtl.alt} />
           <div>
             <Heading>{q.rtl.heading}</Heading>
-            <p className="m-0 mt-5 max-w-[46ch] text-[1.05rem] text-chalk-dim">{q.rtl.text}</p>
+            <p className="m-0 mt-5 max-w-[46ch] text-[1.05rem] text-ink-soft">{q.rtl.text}</p>
           </div>
         </div>
       </Band>
@@ -80,7 +79,7 @@ export default function Qasa({ lang, t }) {
       <Band>
         <Heading>{q.inside.heading}</Heading>
         <DeviceScreen
-          className="on-grid mt-6"
+          className="mt-6"
           src={SHOTS.qasaReports.src}
           width={SHOTS.qasaReports.width}
           height={SHOTS.qasaReports.height}
@@ -98,18 +97,16 @@ export default function Qasa({ lang, t }) {
 
       <Band>
         <Heading>{q.client}</Heading>
-        <div className="mt-6 max-w-[60ch] border-t border-mat-line pt-5">
-          <h3 className="display wd-wide m-0 text-[1.3rem] leading-snug font-extrabold rtl:leading-[1.6]">
+        <div className="mt-6 max-w-[60ch]">
+          <h3 className="display wd-display m-0 text-[1.3rem] leading-snug font-extrabold rtl:leading-[1.6]">
             <Name>{c.name}</Name>
           </h3>
           <p className="m-0 mt-1 font-semibold">{c.job}</p>
-          <p className="m-0 mt-2 text-chalk-dim">{c.done}</p>
+          <p className="m-0 mt-2 text-ink-soft">{c.done}</p>
         </div>
       </Band>
 
-      <div className={RULE_TOP}>
-        <RequestBuilder t={t.ticket} r={t.request} />
-      </div>
+      <RequestBuilder t={t.ticket} r={t.request} />
     </>
   );
 }

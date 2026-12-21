@@ -3,15 +3,14 @@
 import { useEffect, useId, useState } from 'react';
 import { NAME, PHONE_DISPLAY, PHONE_HREF } from '@/lib/site-data';
 import { compose, sendLinks } from '@/lib/request';
-import { BAND } from '@/components/sections';
+import { BAND, H2 } from '@/components/sections';
 
-// The fields are screens laid on the mat. On the dark bench they stand out by
-// themselves; on the light one they take an edge in the mat's quieter ink.
-const FIELD_EDGE = 'in-data-[lamp=on]:shadow-[inset_0_0_0_1px_var(--color-chalk-dim)]';
+// The fields are white with an edge, so they read as fields on any ground.
+const FIELD_EDGE = 'shadow-[inset_0_0_0_1.5px_var(--color-ink)]';
 
 // The request builder, on every page that asks for work. The visitor says
 // what they need, and may add a line and their name; the message is drawn as
-// a chat bubble on a phone lying beside the form, exactly as it will be sent,
+// a chat bubble on a phone beside the form, exactly as it will be sent,
 // and changes with every keystroke. Send hands it to their own WhatsApp (or
 // mail app). The site sends and keeps nothing itself.
 //
@@ -56,20 +55,20 @@ export default function RequestBuilder({ t, r }) {
   const { whatsapp, mail } = sendLinks(message, touched, r.subject);
 
   return (
-    <section id="request" aria-labelledby={`${id}-title`} className={BAND}>
+    <section id="request" aria-labelledby={`${id}-title`} className={`ground on-mint ${BAND}`}>
       <div className="wrap grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_384px]">
         <div>
           <h2
             id={`${id}-title`}
             tabIndex={-1}
-            className="display wd-display m-0 text-[clamp(1.9rem,4vw,3rem)] leading-[1.02] font-extrabold tracking-[-0.015em] rtl:leading-[1.45] rtl:tracking-normal"
+            className={H2}
           >
             {r.title}
           </h2>
-          <p className="m-0 mt-4 max-w-[58ch] text-chalk-dim">{r.lead}</p>
+          <p className="m-0 mt-4 max-w-[58ch] text-ink-soft">{r.lead}</p>
 
           <fieldset className="m-0 mt-9 border-0 p-0">
-            <legend className="label p-0 text-chalk">{r.need}</legend>
+            <legend className="label p-0 text-ink">{r.need}</legend>
             <div className="mt-3 flex flex-wrap gap-2.5">
               {needs.map((key) => (
                 <label key={key} className="cursor-pointer">
@@ -81,9 +80,9 @@ export default function RequestBuilder({ t, r }) {
                     onChange={() => toggle(key)}
                     className="peer sr-only"
                   />
-                  {/* Chosen is a signal-orange fill with a tick, so the state
+                  {/* Chosen is a dark fill with a tick, so the state
                       never rests on colour alone. */}
-                  <span className="inline-flex min-h-12 items-center gap-2 rounded-part border border-chalk-dim/55 px-4 font-medium text-chalk transition-colors peer-checked:border-signal peer-checked:bg-signal peer-checked:text-graphite peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-ruler hover:border-chalk peer-checked:[&>svg]:block">
+                  <span className="inline-flex min-h-12 items-center gap-2 rounded-part border border-ink/70 px-4 font-medium text-ink transition-colors peer-checked:border-action peer-checked:bg-action peer-checked:text-on-action peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-mark hover:border-ink peer-checked:[&>svg]:block">
                     <svg viewBox="0 0 16 16" className="hidden size-4" aria-hidden="true">
                       <path d="m3 8.5 3.2 3L13 4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
@@ -96,8 +95,8 @@ export default function RequestBuilder({ t, r }) {
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             <label className="block">
-              <span className="label text-chalk">{t.customerHint}</span>{' '}
-              <span className="text-[0.85rem] text-chalk-dim">({r.optional})</span>
+              <span className="label text-ink">{t.customerHint}</span>{' '}
+              <span className="text-[0.85rem] text-ink-soft">({r.optional})</span>
               {/* Both fields start from the page's direction while they are
                   empty, and each line then takes the direction of what is
                   typed on it (plaintext), so a Latin name reads left to
@@ -108,31 +107,31 @@ export default function RequestBuilder({ t, r }) {
                 autoComplete="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className={`mt-2 block min-h-12 w-full rounded-part border-0 bg-screen px-3.5 text-graphite [unicode-bidi:plaintext] ${FIELD_EDGE}`}
+                className={`mt-2 block min-h-12 w-full rounded-part border-0 bg-white px-3.5 text-graphite [unicode-bidi:plaintext] ${FIELD_EDGE}`}
               />
             </label>
             <label className="block sm:col-span-2">
-              <span className="label text-chalk">{t.details}</span>{' '}
-              <span className="text-[0.85rem] text-chalk-dim">({r.optional})</span>
+              <span className="label text-ink">{t.details}</span>{' '}
+              <span className="text-[0.85rem] text-ink-soft">({r.optional})</span>
               <textarea
                 name="details"
                 rows={3}
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
                 placeholder={t.detailsHint}
-                className={`mt-2 block min-h-12 w-full resize-y rounded-part border-0 bg-screen px-3.5 py-3 text-graphite [unicode-bidi:plaintext] ${FIELD_EDGE} placeholder:text-graphite-soft`}
+                className={`mt-2 block min-h-12 w-full resize-y rounded-part border-0 bg-white px-3.5 py-3 text-graphite [unicode-bidi:plaintext] ${FIELD_EDGE} placeholder:text-graphite-soft`}
               />
             </label>
           </div>
         </div>
 
-        {/* The phone the message will be sent from, lying on the mat. */}
+        {/* The phone the message will be sent from. */}
         <div className="mx-auto w-full max-w-[384px] rounded-[34px] bg-graphite p-2.5 shadow-(--shadow-device) lg:mt-2">
           <div className="on-screen overflow-hidden rounded-[26px] bg-screen text-graphite">
             <div className="flex items-center gap-3 border-b border-graphite/10 bg-[#ebf0ec] px-4 py-3">
               <span
                 aria-hidden="true"
-                className="ltr-fixed grid size-10 shrink-0 place-items-center rounded-full bg-[#0f3d30] font-bold text-silk"
+                className="ltr-fixed grid size-10 shrink-0 place-items-center rounded-full bg-graphite font-bold text-silk"
               >
                 M
               </span>
@@ -162,7 +161,7 @@ export default function RequestBuilder({ t, r }) {
             <div className="border-t border-graphite/10 px-4 pt-4 pb-5">
               <a
                 href={whatsapp}
-                className="flex min-h-12 w-full items-center justify-center rounded-part bg-signal px-4 font-semibold text-graphite transition-colors hover:bg-[#ff8a5c]"
+                className="flex min-h-12 w-full items-center justify-center rounded-part bg-signal px-4 font-bold text-graphite transition-colors hover:bg-[#ff8a5c]"
               >
                 {t.send}
               </a>

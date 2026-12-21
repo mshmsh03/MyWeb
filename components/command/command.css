@@ -1,9 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    THE COMMAND MENU
 
-   A small device laid over the bench: a graphite bezel round a light screen,
-   like every screen on the site, so it looks the same under either light.
-   The bench behind is dimmed by the device's own shadow colour. Loaded with
+   A small device laid over the page: a graphite bezel round a light
+   screen, like the displays on the first screen. The page behind is dimmed. Loaded with
    the header, so the menu is drawn right the moment its code arrives.
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -20,7 +19,7 @@
   overflow: visible;
 }
 .cm::backdrop {
-  background: rgb(var(--drop) / calc(0.55 * var(--drop-k)));
+  background: rgb(20 25 26 / 0.55);
 }
 
 .cm-device {
@@ -29,9 +28,7 @@
   padding: 10px;
   border-radius: 16px;
   background: var(--color-graphite);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.06),
-    var(--shadow-device);
+  box-shadow: 0 22px 36px -14px rgb(20 25 26 / 0.5);
 }
 .cm-screen {
   display: flex;
@@ -83,8 +80,7 @@
   opacity: 1;
 }
 
-/* A key, as printed on a keyboard: the shortcut by the search button, Esc
-   in the field. It follows the colour of what it sits in. */
+/* A key, as printed on a keyboard: Esc in the field. It follows the colour of what it sits in. */
 .cm-key {
   place-items: center;
   height: 22px;
@@ -185,7 +181,7 @@
   margin-inline-start: 0;
 }
 
-/* Lamp and Effects show how they stand, as their switches in the header do. */
+/* Effects shows how it stands. */
 .cm-switch {
   position: relative;
   flex: none;
@@ -220,7 +216,7 @@
   color: var(--color-graphite-soft);
 }
 
-/* With motion on, the device is set down over the bench and the bench dims.
+/* With motion on, the device is set down over the page and the page dims.
    Closing is immediate. */
 @keyframes cm-set-down {
   from {

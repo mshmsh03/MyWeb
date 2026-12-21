@@ -66,7 +66,7 @@ function keepPlace() {
 // restore the scroll is instant, as it is with motion off; the browser makes
 // it in the next frame.
 //
-// Back and Forward within a page (an exhibit chosen on the bench or in the
+// Back and Forward within a page (an exhibit opened on the first screen or in the
 // command menu) still glide, from where the visitor is. But while the page is
 // still gliding somewhere else, Chrome takes that for the visitor scrolling
 // and leaves the page where it is; so the glide is stopped, and the page goes

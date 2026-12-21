@@ -17,7 +17,7 @@ export default function SiteViewer({ lang, t, requestHref = '#request' }) {
     ...t.viewer,
     names: Object.fromEntries(SITES.map((s) => [s.id, t.jobs[s.copy].name])),
     alts: Object.fromEntries(SITES.map((s) => [s.id, t.jobs[s.copy].alt])),
-    start: t.bench.start,
+    start: t.showroom.start,
   };
   return (
     <ViewerIsland lang={lang} copy={copy} requestHref={requestHref}>

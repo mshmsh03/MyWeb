@@ -1,26 +1,32 @@
 @import "tailwindcss";
 
-/* ---------- The Bench ----------
-   The site is a self-healing cutting mat seen from above, the kind used both
-   for trimming print and for repairing electronics. Its printed grid is the
-   page's layout grid, and the devices on it are switched on and work.
+/* ---------- The Showroom ----------
+   One device at a time on a strongly coloured ground, the way a showroom
+   lights one car. Each service has its own ground: websites yellow, point of
+   sale orange, hardware green. Everything else stands on paper.
 
-   The first five colours are the mat and what is printed on it, and change
-   when the lamp is switched on (the light bench, below). The rest belong to
-   the devices, which look the same under either light. */
+   The first group below is a ground and what is printed on it. The values
+   here are paper's; a section on another ground (.on-sun and the rest, below)
+   changes them for everything inside it, so no component needs to know what
+   it stands on. The rest belong to the devices and their screens, which look
+   the same everywhere. */
 @theme {
-    --color-mat: #0f3d30;          /* the ground of every page */
-    --color-mat-line: #2c6a55;     /* the printed grid, ruler ticks, hairlines; never text */
-    --color-chalk: #f3f6f2;        /* headings and text on the mat */
-    --color-chalk-dim: #b5ccc2;    /* secondary text on the mat */
-    --color-ruler: #f2d24b;        /* measurement marks on the mat, the focus ring */
+    --color-ground: #f7f8f5;       /* what the section is painted with */
+    --color-floor: #eceeea;        /* a shade down: what a device stands on */
+    --color-line: #c3ccc7;         /* hairlines; never text */
+    --color-ink: #14191a;          /* headings and text */
+    --color-ink-soft: #4a5753;     /* secondary text (7:1 on paper) */
+    --color-mark: #14191a;         /* link underlines, ticks, the focus ring */
+    --color-action: #14191a;       /* the filled button and a chosen option */
+    --color-action-lit: #333d3f;   /* the same, pointed at */
+    --color-on-action: #ffffff;    /* text on either */
     --color-graphite: #14191a;     /* device bodies; text on light surfaces */
     --color-graphite-soft: #4a5753; /* secondary text on a screen (7:1 on screen) */
     --color-silk: #f3f6f2;         /* lettering printed on a device body */
     --color-silk-dim: #b5ccc2;     /* quieter lettering on a device body */
     --color-pcb: #2c6a55;          /* circuit boards */
     --color-marker: #f2d24b;       /* a highlight, as a fill under graphite text */
-    --color-signal: #ff6a2b;       /* the one action colour, as a fill under graphite text */
+    --color-signal: #ff6a2b;       /* the action colour inside a device's screen, under graphite text */
     --color-screen: #f7f8f5;       /* the ground of every screen inside a device */
     --color-bubble: #dcebe3;       /* a message the visitor is about to send */
 
@@ -31,7 +37,8 @@
     --font-rtl: var(--font-arabic), 'Segoe UI', Tahoma, sans-serif;
     --font-rtl-display: var(--font-kufi), var(--font-arabic), 'Segoe UI', Tahoma, sans-serif;
 
-    --radius-part: 6px;
+    --radius-part: 8px;             /* buttons, fields, small frames */
+    --radius-card: 14px;            /* cards and picker tiles */
 }
 
 /* ---------- Motion tokens ----------
@@ -40,45 +47,64 @@
 @theme static {
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-    /* Overshoots a little and settles: something set down on the mat. */
+    /* Overshoots a little and settles: something set down on the floor. */
     --ease-set-down: cubic-bezier(0.34, 1.4, 0.64, 1);
     --default-transition-duration: 200ms;
     --default-transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* ---------- The light bench ----------
-   The lamp switch in the header lights the bench: the mat turns pale, what is
-   printed on it takes the dark mat's green, and the ruler marks a deep amber,
-   since yellow would vanish on a pale mat. On the mat: text 10.2:1,
-   secondary text 5.6:1, ruler marks and the focus ring 5.0:1; the grid
-   keeps the dark bench's 1.9:1. The inline script in app/[lang]/layout.jsx
-   sets data-lamp before the first paint. */
+/* ---------- The grounds ----------
+   Text on every ground is the same graphite (at least 5:1), so a heading or a
+   button never changes when what is under it does. Only the quieter text,
+   the hairlines and the shadows are tuned to the ground. The first screen
+   changes ground with the device chosen in it (showroom.css). */
 :root {
-  /* The shadow a device casts on the mat: a colour and a strength, so the
-     same shadows soften on the pale mat. */
-  --drop: 3 18 13;
-  --drop-k: 1;
+  /* The shadow a device casts: a colour and a strength. */
+  --drop: 20 25 26;
+  --drop-k: 0.5;
+}
+:root,
+.ground {
   --shadow-device: 0 22px 36px -14px rgb(var(--drop) / calc(0.75 * var(--drop-k)));
 }
-html[data-lamp='on'] {
-  --color-mat: #e6ede7;
-  --color-mat-line: #93b3a3;
-  --color-chalk: #0f3d30;
-  --color-chalk-dim: #3d6455;
-  --color-ruler: #8a5a00;
-  --drop: 22 46 36;
-  --drop-k: 0.55;
+.ground {
+  background-color: var(--color-ground);
+  color: var(--color-ink);
 }
-/* The pool of light the lamp throws on the mat, from just above the top of
-   the screen. It stays put while the page scrolls under it, as a lamp
-   would, and lies under everything on the mat. */
-html[data-lamp='on'] body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse 80% 65% at 50% -10%, rgb(255 251 236 / 0.85), rgb(255 251 236 / 0.3) 50%, transparent 80%);
+.on-sun,
+.showroom:has([value='websites']:checked) {
+  --color-ground: #f4d925;
+  --color-floor: #e6c90f;
+  --color-line: #bfa60a;
+  --color-ink-soft: #443d0c;
+  --drop: 96 74 0;
+  --drop-k: 0.8;
+}
+.on-orange,
+.showroom:has([value='pos']:checked) {
+  --color-ground: #ff6a2b;
+  --color-floor: #f25d1f;
+  --color-line: #c4430c;
+  --color-ink-soft: #2b1810;
+  --drop: 104 32 4;
+  --drop-k: 0.8;
+}
+.on-green,
+.showroom:has([value='hardware']:checked) {
+  --color-ground: #37ab7e;
+  --color-floor: #309c72;
+  --color-line: #217453;
+  --color-ink-soft: #0d211a;
+  --drop: 4 48 32;
+  --drop-k: 0.8;
+}
+.on-mint {
+  --color-ground: #cfe3da;
+  --color-floor: #c0d8cd;
+  --color-line: #9dbbae;
+  --color-ink-soft: #3a4a44;
+  --drop: 30 60 48;
+  --drop-k: 0.6;
 }
 
 /* The widths of the Latin face, set through the variable axis so they do not
@@ -143,63 +169,34 @@ html[data-lamp='on'] body::before {
     line-gap-override: 0%;
 }
 
-/* ---------- The mat's grid ----------
-   A minor line every 24px and a heavier one every 120px, drawn from the
-   centre of the page outwards. The column below is a whole number of grid
-   cells wide and centred, so its edges fall on grid lines. */
+/* ---------- The column ---------- */
 :root {
-    --unit: 24px;
     --gutter: 20px;
-    /* Three cells: the header's height where it stays on screen. */
-    --header-h: 72px;
-}
-/* The rows of the grid are the page's rows too. Every band of a page, and
-   every block that carries a rule, is a whole number of cells tall, so each
-   rule printed across the page lands on a grid line instead of beside one.
-   Content sets the height and it is rounded up to the next cell. Browsers
-   without calc-size() lay the page out exactly the same, without the
-   rounding. */
-@layer components {
-    @supports (height: calc-size(auto, size)) {
-        main > *,
-        .on-grid {
-            height: calc-size(auto, round(up, size, var(--unit)));
-        }
-    }
+    /* The header's height where it is one row; also how much of the first
+       screen it takes. */
+    --header-h: 84px;
 }
 @media (min-width: 640px) {
     :root {
-        --gutter: 24px;
+        --gutter: 32px;
+    }
+}
+@media (min-width: 1024px) {
+    :root {
+        --gutter: 64px;
     }
 }
 
 @layer base {
   * {
-    @apply border-mat-line;
+    @apply border-line;
   }
   html {
-    @apply bg-mat font-sans text-chalk;
-    scrollbar-color: var(--color-mat-line) var(--color-mat);
-    background-image:
-      linear-gradient(to right, var(--color-mat-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-mat-line) 1px, transparent 1px),
-      linear-gradient(to right, color-mix(in srgb, var(--color-mat-line) 42%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--color-mat-line) 42%, transparent) 1px, transparent 1px);
-    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-    /* Percentages here place the tile, not its edge: these offsets put a heavy
-       line, and so a light one, through the centre of the page. */
-    background-position: calc(50% + 60px) 0, 0 0, calc(50% + 12px) 0, 0 0;
+    @apply bg-ground font-sans text-ink;
+    scrollbar-color: var(--color-ink-soft) var(--color-ground);
   }
   html[data-motion="on"] {
     scroll-behavior: smooth;
-  }
-  /* From 768px up the header stays on screen, so anything scrolled to (an
-     anchor, or a control taking keyboard focus) stops a cell below it rather
-     than under it. */
-  @media (min-width: 768px) {
-    html {
-      scroll-padding-top: calc(var(--header-h) + var(--unit));
-    }
   }
   body {
     font-size: 1.0625rem;
@@ -217,14 +214,10 @@ html[data-lamp='on'] body::before {
   h1, h2, h3 {
     text-wrap: balance;
   }
-  /* One focus ring: the ruler's colour on the mat, graphite on a light screen. */
+  /* One focus ring, in graphite on every ground and every screen. */
   :focus-visible {
-    outline: 2px solid var(--color-ruler);
+    outline: 2px solid var(--color-mark);
     outline-offset: 3px;
-  }
-  .on-screen :focus-visible,
-  .on-screen:focus-visible {
-    outline-color: var(--color-graphite);
   }
 
   /* Without JavaScript the exhibits are drawn in their opening state with
@@ -251,17 +244,27 @@ html[data-lamp='on'] body::before {
 }
 
 @layer components {
-  /* The column: at most 1200px (fifty grid cells), and always a whole number
-     of pairs of cells, so it sits centred on the grid with both edges on a
-     line. Browsers without round() get the plain width. */
   .wrap {
-    width: min(1200px, 100% - 2 * var(--gutter));
+    width: min(1312px, 100% - 2 * var(--gutter));
     margin-inline: auto;
   }
-  @supports (width: round(down, 100px, 48px)) {
-    .wrap {
-      width: min(1200px, round(down, 100% - 2 * var(--gutter), 48px));
-    }
+  /* Two grounds in a row overlap by a pixel, so no line of the page shows
+     between them when the browser rounds their edges apart. */
+  .ground + .ground {
+    margin-top: -1px;
+  }
+  /* The page's first section runs up behind the header, which has no ground
+     of its own, so the two are always one colour. */
+  main > section:first-of-type {
+    position: relative;
+  }
+  main > section:first-of-type::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(100% - 1px);
+    height: 16rem;
+    background-color: inherit;
   }
   /* A machine string or a name written in Latin stays in the Latin face and
      left-to-right, isolated so the bidi algorithm cannot reorder it inside an
@@ -276,18 +279,6 @@ html[data-lamp='on'] body::before {
      line up with the page's start, on the right. */
   [dir="rtl"] .ltr-fixed {
     text-align: right;
-  }
-  /* A ruler's edge: a tick every 12px, a longer one every 24px and the
-     longest every 120px, standing on the bottom edge. Placed like the grid,
-     so every long tick sits on a heavy grid line. */
-  .ruler-edge {
-    background-image:
-      linear-gradient(to right, var(--color-mat-line) 1px, transparent 1px),
-      linear-gradient(to right, var(--color-mat-line) 1px, transparent 1px),
-      linear-gradient(to right, var(--color-mat-line) 1px, transparent 1px);
-    background-size: 120px 14px, 24px 8px, 12px 4px;
-    background-position: calc(50% + 60px) 100%, calc(50% + 12px) 100%, calc(50% + 6px) 100%;
-    background-repeat: repeat-x;
   }
 }
 
@@ -319,39 +310,6 @@ html[data-vt='mirror']::view-transition-new(root) {
   animation: mirror-in 260ms var(--ease-out-expo) 180ms both;
 }
 
-/* ---------- Switching the lamp ----------
-   The whole page is one picture while the lamp changes: the lit one grows out
-   of the switch over the dark one, or shrinks back into it. LampSwitch gives
-   the two pictures where the switch is (--lamp-x, --lamp-y) and how far away
-   the farthest corner is (--lamp-r). Nothing fades, and nothing blends. */
-@keyframes lamp-light {
-  from {
-    clip-path: circle(0 at var(--lamp-x) var(--lamp-y));
-  }
-  to {
-    clip-path: circle(var(--lamp-r) at var(--lamp-x) var(--lamp-y));
-  }
-}
-html[data-vt^='lamp']::view-transition-old(root),
-html[data-vt^='lamp']::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-html[data-vt='lamp-on']::view-transition-new(root) {
-  animation: lamp-light 560ms var(--ease-out-expo) both;
-}
-html[data-vt='lamp-off']::view-transition-old(root) {
-  z-index: 1;
-  animation: lamp-light 420ms cubic-bezier(0.5, 0, 0.75, 0) reverse both;
-}
-/* The colours change in one go: a control that eases its colour would still
-   be fading after the light had passed it. */
-html[data-switching] *,
-html[data-switching] *::before,
-html[data-switching] *::after {
-  transition: none !important;
-}
-
 /* The pictures a transition draws are laid out from their left edge in every
    language, but on a right-to-left page Chrome measures their movement from
    the right one, so a picture that changes width as a device morphs counts as
@@ -368,50 +326,4 @@ html[data-switching] *::after {
 ::view-transition-group(qasa) {
   animation-duration: 460ms;
   animation-timing-function: var(--ease-out-expo);
-}
-
-/* ---------- How far down the page ----------
-   A mark in ruler yellow travels along the header's ruler from the reading
-   start as the page scrolls: at the start edge at the top of the page, at
-   the far edge at the bottom. The scroll position drives it directly, with
-   no easing or transition of its own, so it is the same with motion off.
-   Only where the header stays on screen (768px up); on a phone it scrolls
-   away with the page and the mark would never be seen. Browsers without
-   scroll-driven animations draw no mark, and neither does a page too short
-   to scroll: its timeline is inactive, so the keyframes, which are what make
-   the mark visible, do not apply. */
-@keyframes ruler-read {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 1;
-    translate: var(--read-end) 0;
-  }
-}
-@supports (animation-timeline: scroll()) {
-  @media (min-width: 768px) {
-    /* The mark is drawn at the start edge of a layer as wide as the header,
-       and the layer slides by its own width; the header clips it. */
-    .ruler-edge {
-      overflow-x: clip;
-    }
-    .ruler-edge::after {
-      --read-end: calc(100% - 3px);
-      content: '';
-      position: absolute;
-      inset-inline: 0;
-      bottom: 0;
-      height: 16px;
-      pointer-events: none;
-      opacity: 0;
-      background: linear-gradient(var(--color-ruler), var(--color-ruler)) no-repeat 0 100% / 3px 100%;
-      animation: ruler-read linear both;
-      animation-timeline: scroll(root block);
-    }
-    [dir='rtl'] .ruler-edge::after {
-      --read-end: calc(3px - 100%);
-      background-position: 100% 100%;
-    }
-  }
 }

@@ -41,7 +41,7 @@ function measure(page) {
   }
   let lazy = 0;
   for (const chunk of later) lazy += gz(chunk);
-  // Inline scripts: the React payload, and the motion and lamp switches.
+  // Inline scripts: the React payload, and the motion switch.
   let inline = 0;
   for (const m of html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
     inline += gzipSync(Buffer.from(m[1]), { level: 9 }).length;

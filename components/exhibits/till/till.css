@@ -1,10 +1,10 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    THE LIVE TILL
 
-   A small working copy of Qasa's sell screen, in a graphite till, with a
+   A small working copy of Qasa's sell screen, in a pale till, with a
    receipt printer beside it (below it on a phone). The screen keeps Qasa's
    arrangement, the product grid and the order drawn as a receipt at the
-   inline end, in the bench's colours.
+   inline end, in the site's colours.
 
    The till sets its own lang and dir, which may differ from the page's, so
    everything here keys off the till's root and logical properties, never the
@@ -21,8 +21,8 @@
   /* The categories' own marks, the till's alone: red for hot and blue for
      cold, as on a tap, and graphite for sweets. Each is over 4:1 on a key and
      on the ground, and the three stay apart for red-green colour blindness
-     (the category is written beside each mark too). Not ruler yellow or the
-     mat's line, which mean other things on the bench. */
+     (the category is written beside each mark too). Not the
+     marker yellow, which means other things on the site. */
   --till-hot: #b9503a;
   --till-cold: #2f6aa0;
   --till-sweets: var(--color-graphite-soft);
@@ -67,7 +67,7 @@
   letter-spacing: normal;
 }
 
-/* ---------- The till and the printer on the mat ---------- */
+/* ---------- The till and the printer ---------- */
 
 .till-rig {
   display: grid;
@@ -84,9 +84,9 @@
 .till-device {
   padding: 10px;
   border-radius: 16px;
-  background: var(--color-graphite);
+  background: #fbfcfa;
   box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    inset 0 0 0 1px rgb(20 25 26 / 0.08),
     var(--shadow-device);
 }
 @media (min-width: 640px) {
@@ -812,9 +812,8 @@ html[data-motion] .till-other input:disabled {
 }
 
 /* ---------- The receipt printer ----------
-   Seen from above like everything on the mat: the top of the printer, with
-   the paper coming out of a slot along its front edge and lying on the mat
-   toward the viewer. */
+   Seen from above: the top of the printer, with the paper coming out of a
+   slot along its front edge and lying toward the viewer. */
 .till-printer {
   width: 100%;
   max-width: 19.5rem;
@@ -824,10 +823,10 @@ html[data-motion] .till-other input:disabled {
   position: relative;
   height: 92px;
   border-radius: 14px;
-  background: linear-gradient(#2b3436, #232b2d 70%, #1f2729);
+  background: linear-gradient(#fbfcfa, #f1f3f0 70%, #e6e9e5);
   box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.06),
-    inset 0 -18px 0 -16px #181f20,
+    inset 0 0 0 1px rgb(20 25 26 / 0.08),
+    inset 0 -18px 0 -16px #dfe3df,
     var(--shadow-device);
 }
 .till-printer-name {
@@ -839,7 +838,7 @@ html[data-motion] .till-other input:disabled {
   letter-spacing: 0.07em;
   text-transform: uppercase;
   font-variation-settings: 'wdth' 70;
-  color: var(--color-silk-dim);
+  color: var(--color-graphite-soft);
 }
 .till-app[dir='rtl'] .till-printer-name {
   font-size: 0.8125rem;
@@ -852,7 +851,7 @@ html[data-motion] .till-other input:disabled {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #3a4547;
+  background: #b9c3be;
 }
 .till-printer[data-printed] .till-led {
   background: var(--color-signal);
@@ -883,7 +882,7 @@ html[data-motion] .till-other input:disabled {
 .till-wait {
   margin-top: 14px;
   padding-inline: 4px;
-  color: var(--color-chalk-dim);
+  color: var(--color-ink-soft);
 }
 .till-wait p {
   margin: 0;
@@ -896,18 +895,18 @@ html[data-motion] .till-other input:disabled {
   align-items: center;
   min-height: 48px;
   padding: 6px 20px;
-  border: 1px solid;
-  border-radius: 6px;
-  font-weight: 600;
+  border: 2px solid;
+  border-radius: var(--radius-part);
+  font-weight: 700;
 }
 .till-ask {
   margin-top: 12px;
-  border-color: color-mix(in oklab, var(--color-chalk-dim) 60%, transparent);
-  color: var(--color-chalk);
+  border-color: var(--color-ink);
+  color: var(--color-ink);
 }
 @media (hover: hover) {
   .till-ask:hover {
-    border-color: var(--color-chalk);
+    background: color-mix(in oklab, var(--color-ink) 10%, transparent);
   }
 }
 [data-motion='on'] :is(.till-ask, .till-paper-ask) {

@@ -3,24 +3,24 @@
 import { useEffect, useRef } from 'react';
 import { effectsOn } from '../MotionRoot';
 
-// The behaviour the first screen gains once its script has loaded. The bench
-// itself is server-rendered and complete without this.
+// The behaviour the first screen gains once its script has loaded. The screen
+// itself is server-rendered and complete without this: choosing a device is
+// CSS (showroom.css).
 //
-// 1. Moving a mouse over the first screen tilts the bench a few degrees. The
+// 1. Moving a mouse over the first screen turns the device a few degrees. The
 //    tilt follows the pointer on a spring and stops when it settles; nothing
 //    runs while the pointer is still. Touch has no hover, so it is left out.
-// 2. Choosing a device grows its screen into the exhibit below with a View
+// 2. Opening a device grows its screen into the exhibit below with a View
 //    Transition. Where those are not supported, or Effects are off, the link
 //    does what a link does and jumps there.
-const TILT_X = 4; // degrees, top to bottom
-const TILT_Y = 7; // degrees, side to side
+const TILT_X = 5; // degrees, top to bottom
+const TILT_Y = 16; // degrees, side to side
 
-export default function BenchStage({ className, children }) {
+export default function ShowroomStage({ className, children }) {
   const ref = useRef(null);
 
   useEffect(() => {
     const stage = ref.current;
-    const bench = stage.querySelector('.bench');
     const mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
 
     // A damped spring per axis, stepped once a frame.
@@ -35,8 +35,8 @@ export default function BenchStage({ className, children }) {
         pos[i] += vel[i];
         if (Math.abs(target[i] - pos[i]) > 0.01 || Math.abs(vel[i]) > 0.01) moving = true;
       }
-      bench.style.setProperty('--tilt-x', `${pos[0].toFixed(2)}deg`);
-      bench.style.setProperty('--tilt-y', `${pos[1].toFixed(2)}deg`);
+      stage.style.setProperty('--tilt-x', `${pos[0].toFixed(2)}deg`);
+      stage.style.setProperty('--tilt-y', `${pos[1].toFixed(2)}deg`);
       frame = moving ? requestAnimationFrame(step) : 0;
     };
     const aim = (x, y) => {
@@ -67,7 +67,7 @@ export default function BenchStage({ className, children }) {
       }
       e.preventDefault();
       // One morph at a time: once the page is on its way to an exhibit, a
-      // further tap on the bench is let go.
+      // further tap is let go.
       const root = document.documentElement;
       if (root.dataset.morphing) return;
       // While the morph runs the page is marked, so the exhibit waits to
@@ -82,14 +82,15 @@ export default function BenchStage({ className, children }) {
       // a third of a second, too long for a tap to go unanswered. Focus moves
       // to the section's heading now too, while that is cheap; inside the
       // transition's update it would force one more of those restyles.
-      link.dataset.picked = '';
+      const device = link.closest('[data-show]').querySelector('.show-stage');
+      device.dataset.picked = '';
       heading();
 
       // The device's screen and the exhibit's frame take turns carrying the
       // one transition name, so the browser morphs one into the other. The
       // computer's glass is drawn on both sides; the one that faces the
       // reader is the last in right-to-left.
-      const screens = link.querySelectorAll('[data-screen]');
+      const screens = device.querySelectorAll('[data-screen]');
       const from = screens[document.dir === 'rtl' ? screens.length - 1 : 0];
       const to = exhibit.querySelector('[data-frame]');
       const morph = () => {
@@ -99,13 +100,13 @@ export default function BenchStage({ className, children }) {
           if (to) to.style.viewTransitionName = 'exhibit';
           // The new history entry before the scroll: the browser keeps the
           // place of the entry being left as it is at pushState, so Back
-          // comes up to the bench again, not to the exhibit.
+          // comes up to the first screen again, not to the exhibit.
           history.pushState(null, '', `#${id}`);
           exhibit.scrollIntoView({ behavior: 'instant', block: 'start' });
         });
         vt.finished.finally(() => {
           if (to) to.style.viewTransitionName = '';
-          delete link.dataset.picked;
+          delete device.dataset.picked;
           delete root.dataset.morphing;
           window.dispatchEvent(new Event('morphend'));
         });

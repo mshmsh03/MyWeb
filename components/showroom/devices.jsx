@@ -1,6 +1,6 @@
 import { asset } from '@/lib/site-data';
 
-// The three devices on the bench, drawn as boxes (see bench.css). They are
+// The three devices of the first screen, drawn as boxes (see devices.css). They are
 // pictures made of elements, so they are hidden from assistive technology;
 // the link around each one carries its name.
 //
@@ -19,17 +19,19 @@ function Box({ className, faces = ['tp', 'ft', 'lt', 'rt'], children = {} }) {
   );
 }
 
-// The screens on the bench show the work in the page's own language: a
+// The screens show the work in the page's own language: a
 // client site, and the till. Ellin Company has a screenshot in all three
 // languages; Qasa has English and Kurdish, and the Kurdish one stands in for
 // Arabic because what it shows is the right-to-left mirror.
 const SITE_SHOT = { en: 'ellin-600.webp', ar: 'ellin-ar-600.webp', ku: 'ellin-ku-600.webp' };
 const TILL_SHOT = { en: 'qasa-sell-en-600.webp', ar: 'qasa-sell-ckb-600.webp', ku: 'qasa-sell-ckb-600.webp' };
 
-export function Laptop({ lang }) {
+// `mini` is the small one in the strip that chooses between them: it is loaded
+// after the large one and never carries a screen into an exhibit.
+export function Laptop({ lang, mini = false }) {
   return (
     <>
-      <span className="contact" style={{ '--sw': '420px', '--sd': '300px' }} />
+      <span className="contact" style={{ '--sw': '460px', '--sd': '330px' }} />
       <Box className="body base" />
       <Box className="body lid" faces={['tp', 'ft', 'lt', 'rt']}>
         {{
@@ -46,7 +48,7 @@ export function Laptop({ lang }) {
                 width="600"
                 height="286"
                 alt=""
-                fetchPriority="high"
+                fetchPriority={mini ? undefined : 'high'}
                 decoding="async"
               />
             </span>
@@ -60,7 +62,7 @@ export function Laptop({ lang }) {
 export function Till({ lang }) {
   return (
     <>
-      <span className="contact" style={{ '--sw': '340px', '--sd': '280px' }} />
+      <span className="contact" style={{ '--sw': '380px', '--sd': '300px' }} />
       <Box className="body drawer" />
       <Box className="body plate" />
       <Box className="body neck" />
@@ -102,7 +104,7 @@ export function Tower() {
   );
   return (
     <>
-      <span className="contact" style={{ '--sw': '260px', '--sd': '380px' }} />
+      <span className="contact" style={{ '--sw': '290px', '--sd': '400px' }} />
       <Box className="body case">
         {{
           lt: (

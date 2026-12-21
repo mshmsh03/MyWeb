@@ -27,11 +27,26 @@ export default {
     message: { hello: 'Hello Mustafa,', from: 'This is', need: 'I need:', join: ', ' },
   },
 
-  // The first screen: the three devices on the bench and its two actions.
-  bench: {
+  // The first screen: the three devices and their two actions.
+  showroom: {
     devices: { websites: 'Websites', pos: 'Point of sale', hardware: 'Hardware' },
     start: 'Start a request',
-    see: 'See the work',
+    open: 'Try it',
+    // What each device is, beside it.
+    show: {
+      websites: {
+        title: 'Websites in three languages',
+        text: 'I build and deploy websites in English, Arabic and Kurdish.',
+      },
+      pos: {
+        title: 'A till built around your shop',
+        text: 'In Kurdish, Arabic and English. Works without internet.',
+      },
+      hardware: {
+        title: 'Hardware, diagnosed and repaired',
+        text: 'I take on diagnosis, part replacement and maintenance.',
+      },
+    },
   },
 
   // The site viewer (the laptop's exhibit).
@@ -157,7 +172,6 @@ export default {
   },
 
   home: {
-    jobs: 'Past jobs',
     allJobs: 'All projects',
   },
 
@@ -333,11 +347,11 @@ export default {
   // Link previews: the description of the picture a shared link shows.
   // {page} is the page's name as the picture prints it.
   preview: {
-    home: 'The name Mustafa Deari Ahmed above a laptop, a till and an open computer on a green cutting mat',
-    page: 'The name Mustafa Deari Ahmed and the page name {page} above a laptop, a till and an open computer on a green cutting mat',
+    home: 'The name Mustafa with a laptop, a till and an open computer',
+    page: 'The name Mustafa and the page name {page} with a laptop, a till and an open computer',
   },
   // The command menu (the search button in the header, or Ctrl+K). Pages,
-  // services, languages, Lamp and Effects take the words the site already
+  // services, languages and Effects take the words the site already
   // uses for them.
   menu: {
     name: 'Search',

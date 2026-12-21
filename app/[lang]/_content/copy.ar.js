@@ -25,10 +25,24 @@ export default {
     message: { hello: 'مرحبًا مصطفى،', from: 'معك', need: 'أحتاج:', join: '، ' },
   },
 
-  bench: {
+  showroom: {
     devices: { websites: 'المواقع', pos: 'نقطة البيع', hardware: 'العتاد' },
     start: 'ابدأ طلبك',
-    see: 'شاهد الأعمال',
+    open: 'جرّبه',
+    show: {
+      websites: {
+        title: 'مواقع بثلاث لغات',
+        text: 'أبني المواقع وأنشرها بالإنجليزية والعربية والكردية.',
+      },
+      pos: {
+        title: 'نظام بيع يُبنى حول متجرك',
+        text: 'بالكردية والعربية والإنجليزية، ويعمل دون إنترنت.',
+      },
+      hardware: {
+        title: 'تشخيص أعطال العتاد وإصلاحها',
+        text: 'أتولّى التشخيص وتبديل القطع والصيانة.',
+      },
+    },
   },
 
   // The site viewer (the laptop's exhibit).
@@ -127,7 +141,6 @@ export default {
   },
 
   home: {
-    jobs: 'أعمال سابقة',
     allJobs: 'كل المشاريع',
   },
 
@@ -290,8 +303,8 @@ export default {
 
   // Section 7 features. Each slot is filled by the step that builds it.
   preview: {
-    home: 'اسم Mustafa Deari Ahmed فوق حاسوب محمول وجهاز نقطة بيع وحاسوب مفتوح على لوح قصّ أخضر',
-    page: 'اسم Mustafa Deari Ahmed وعنوان الصفحة «{page}» فوق حاسوب محمول وجهاز نقطة بيع وحاسوب مفتوح على لوح قصّ أخضر',
+    home: 'اسم Mustafa مع حاسوب محمول وجهاز نقطة بيع وحاسوب مفتوح',
+    page: 'اسم Mustafa وعنوان الصفحة «{page}» مع حاسوب محمول وجهاز نقطة بيع وحاسوب مفتوح',
   },
   menu: {
     name: 'بحث',

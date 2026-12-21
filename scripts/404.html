@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 | Mustafa Deari Ahmed</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0f3d30">
-<script>try{if(localStorage.getItem('lamp')==='on'){document.documentElement.dataset.lamp='on';
-document.querySelector('meta[name="theme-color"]').content='#e6ede7';}}catch(e){}
-addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;v.ready.catch(function(){});v.skipTransition();});</script>
+<meta name="theme-color" content="#f4d925">
+<script>addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;v.ready.catch(function(){});v.skipTransition();});</script>
 <link rel="icon" href="{{BASE}}/assets/favicon.svg" type="image/svg+xml">
 <style>
   /*{{FONTS}}*/
@@ -17,32 +15,15 @@ addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;v.
      as before: Chrome reports a transition the page does not take part in as
      an error, and so a skip whose rejection is not caught. */
   @view-transition{navigation:auto}
-  /* The mat, as on every page: a minor line every 24px, a heavier one every
-     120px, drawn from the centre. Everything below is a whole number of
-     cells tall, so each rule lies on a grid line. */
-  html{--mat:#0f3d30;--line:#2c6a55;--ink:#f3f6f2;--ink-dim:#b5ccc2;--ruler:#f2d24b;--drop:3 18 13;--drop-k:1;
-    background:var(--mat);color:var(--ink);
-    background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px),
-      linear-gradient(to right,color-mix(in srgb,var(--line) 42%,transparent) 1px,transparent 1px),
-      linear-gradient(to bottom,color-mix(in srgb,var(--line) 42%,transparent) 1px,transparent 1px);
-    background-size:120px 120px,120px 120px,24px 24px,24px 24px;
-    background-position:calc(50% + 60px) 0,0 0,calc(50% + 12px) 0,0 0}
-  /* The site's lamp switch lights this page too: the light bench and the
-     lamp's pool of light, as in app/globals.css. The board keeps its colours. */
-  html[data-lamp=on]{--mat:#e6ede7;--line:#93b3a3;--ink:#0f3d30;--ink-dim:#3d6455;--ruler:#8a5a00;--drop:22 46 36;--drop-k:.55}
-  html[data-lamp=on] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background:radial-gradient(ellipse 80% 65% at 50% -10%,rgb(255 251 236/.85),rgb(255 251 236/.3) 50%,transparent 80%)}
+  /* The ground of the site's first screen, with its ink (app/globals.css). */
+  html{--ink:#14191a;--soft:#454a24;background:#f4d925;color:var(--ink)}
   body{margin:0;padding:96px 0 48px;
     font:400 17px/1.6 Archivo,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-variation-settings:"wdth" 100}
-  /* Twelve cells wide, centred, so both edges fall on grid lines; on a phone,
-     the widest whole number of pairs of cells that fits. */
-  main{width:min(576px,round(down,100% - 40px,48px));margin:0 auto}
-  @supports not (width:round(down,100px,48px)){main{width:min(576px,100% - 40px)}}
+  main{width:min(576px,100% - 40px);margin:0 auto}
   /* A piece of motherboard with four memory slots. Three hold a stick; the
-     third slot is empty, and a dimension line in ruler yellow marks its
-     width, with the figure above it in chalk. */
-  .board{position:relative;height:192px;border-radius:6px;background:#2c6a55;
-    box-shadow:0 22px 36px -14px rgb(var(--drop)/calc(.75*var(--drop-k)))}
+     third slot is empty, and a line above it marks its width. */
+  .board{position:relative;height:192px;border-radius:14px;background:#2c6a55;
+    box-shadow:0 22px 36px -14px rgb(84 72 0/.6)}
   .slots{position:absolute;inset:56px 40px 24px;display:flex;justify-content:space-between}
   .slot{position:relative;width:18%;border-radius:3px;background:#14191a}
   .slot i{position:absolute;inset:6px 5px;border-radius:2px;
@@ -52,17 +33,16 @@ addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;v.
     background:linear-gradient(#f2d24b,#f2d24b) 0 50%/100% 1px no-repeat}
   .dim b{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
     color:#f3f6f2;font:700 13px/1 Archivo,system-ui,sans-serif;letter-spacing:.06em;font-variation-settings:"wdth" 70}
-  section{box-sizing:border-box;padding:24px 0;border-top:1px solid var(--line)}
-  section:first-of-type{margin-top:48px}
-  @supports (height:calc-size(auto,size)){section{height:calc-size(auto,round(up,size,24px))}}
-  h1,h2{margin:0;font-size:28px;line-height:1.2;font-weight:800;font-variation-settings:"wdth" 115}
-  p{margin:6px 0 0;color:var(--ink-dim)}
+  section{box-sizing:border-box;padding:24px 0;border-top:1px solid rgb(20 25 26/.3)}
+  section:first-of-type{margin-top:40px;border-top:0}
+  h1,h2{margin:0;font-size:clamp(30px,7vw,44px);line-height:1.05;font-weight:900;letter-spacing:-.025em;font-variation-settings:"wdth" 120}
+  p{margin:6px 0 0;color:var(--soft)}
   [dir=rtl]{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;line-height:1.85}
-  [dir=rtl] h2{font-family:'Noto Kufi Arabic','Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;font-size:24px;line-height:1.5}
+  [dir=rtl] h2{font-family:'Noto Kufi Arabic','Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;font-size:clamp(25px,5vw,34px);line-height:1.5;letter-spacing:normal}
   a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;
-    text-decoration:underline;text-decoration-color:var(--ruler);text-decoration-thickness:2px;text-underline-offset:4px}
-  a:hover{color:var(--ruler)}
-  a:focus-visible{outline:2px solid var(--ruler);outline-offset:3px}
+    text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  a:hover{text-decoration-thickness:4px}
+  a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </style>
 </head>
 <body>

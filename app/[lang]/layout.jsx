@@ -40,7 +40,7 @@ const arabic = Noto_Sans_Arabic({
 });
 
 export const viewport = {
-  themeColor: '#0f3d30',
+  themeColor: '#f4d925',
 };
 
 export const metadata = {
@@ -58,7 +58,7 @@ export const metadata = {
 // script would paint first and cause exactly that flash.
 //
 // Motion is on unless the visitor has asked their system for less, or has
-// switched Effects off in the header (remembered in localStorage, which wins
+// switched Effects off in the command menu (remembered in localStorage, which wins
 // over the system setting in either direction).
 //
 // A plain <script> in <head>, written into the HTML by the server. The
@@ -91,14 +91,6 @@ if(!on)return;
 setTimeout(function(){if(d.dataset.hydrated!=='1')d.dataset.motion='off';},8000);
 }catch(e){}})();`;
 
-// Lights the bench before the first paint if the visitor switched the lamp on
-// (LampSwitch remembers it), so a page never shows the dark bench for a frame
-// first; and gives the browser's bar the pale mat's colour. Inline and
-// blocking for the same reason as the script above. The theme-color tag comes
-// earlier in the head, so it is already there to change.
-const LIGHT_LAMP = `try{if(localStorage.getItem('lamp')==='on'){document.documentElement.dataset.lamp='on';
-var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#e6ede7';}}catch(e){}`;
-
 export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));
 }
@@ -114,8 +106,8 @@ export default async function LangLayout({ children, params }) {
   const t = SITE[lang];
 
   return (
-    // The inline scripts above set data-motion and data-lamp on this element
-    // before React hydrates: the attributes the server could not have known.
+    // The inline script above sets data-motion on this element before React
+    // hydrates: the attribute the server could not have known.
     //
     // data-scroll-behavior tells the router that scrolling is smooth when
     // motion is on, so it jumps to the top of a new page instead of gliding.
@@ -128,7 +120,6 @@ export default async function LangLayout({ children, params }) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: ARM_MOTION }} />
-        <script dangerouslySetInnerHTML={{ __html: LIGHT_LAMP }} />
         {/* One manifest per language, written by scripts/offline.mjs after
             the build, so the installed app opens in the language it was
             installed from. A development server has none to serve. */}
@@ -142,7 +133,7 @@ export default async function LangLayout({ children, params }) {
         {/* The first stop for the keyboard: past the header to the page. */}
         <a
           href="#main"
-          className="sr-only z-[60] rounded-part bg-marker px-4 py-3 font-semibold text-graphite focus:not-sr-only focus:fixed focus:start-3 focus:top-3"
+          className="sr-only z-[60] rounded-part bg-action px-4 py-3 font-semibold text-on-action focus:not-sr-only focus:fixed focus:start-3 focus:top-3"
         >
           {t.skip}
         </a>

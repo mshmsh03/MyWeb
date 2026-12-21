@@ -6,7 +6,7 @@ import { effectsOn } from './MotionRoot';
 // One end of a pair of pages that share a device: a project's screen on the
 // Projects page and the same software working at full size on its own page.
 // Going from one to the other (a link, or the browser's Back and Forward)
-// carries the screen across with a View Transition, the way the bench grows a
+// carries the screen across with a View Transition, the way the first screen grows a
 // device into its exhibit on the home page. With Effects off, or where View
 // Transitions are missing, it is a plain navigation; either way focus lands as
 // focusLanding says.

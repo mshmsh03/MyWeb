@@ -1,11 +1,12 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    THE TEARDOWN
 
-   The computer from the bench, larger, and open: the same boxes (bench.css),
+   The computer from the first screen, larger, and open: the same boxes
+   (devices.css),
    a case open on the side that faces the reader, and five parts that slide
    out of it along the axis through that side as --open goes from 0 to 1.
 
-   Coordinates are the bench's: x to the right, y down, z toward the viewer,
+   Coordinates are the first screen's: x to the right, y down, z toward the viewer,
    and a box's --y is its height above the floor. In the computer's own frame
    the open side is +x and the front is +z. The case is 200 wide, 420 tall and
    420 deep; on a side face the front of the case is on the left.
@@ -21,7 +22,7 @@
 /* The drawing. Its size steps with the width of the column it stands in
    (the frame's wrapper is the container), and is fixed from there, so
    nothing beside or below it moves while the parts do. The computer is
-   turned more than on the bench, so the reader looks in through the open
+   turned more than on the first screen, so the reader looks in through the open
    side rather than at the front.
 
    Measured at scale 1, the drawing reaches 445px above the floor and 103px
@@ -117,14 +118,14 @@
 .td .td-case > .ft {
   /* The front: a power button, a port, and a vent. */
   background:
-    radial-gradient(circle, #3a4547 0 7px, #0f1415 7.5px 9px, transparent 9.5px) 50% 24px / 24px 24px no-repeat,
-    linear-gradient(#0f1415, #0f1415) 50% 58px / 34px 4px no-repeat,
-    repeating-linear-gradient(#101516 0 2px, transparent 2px 8px) 50% 92px / 148px 296px no-repeat,
-    #181f20;
+    radial-gradient(circle, var(--color-signal) 0 7px, #c3c9c4 7.5px 9px, transparent 9.5px) 50% 24px / 24px 24px no-repeat,
+    linear-gradient(#14191a, #14191a) 50% 58px / 34px 4px no-repeat,
+    repeating-linear-gradient(#c3c9c4 0 2px, transparent 2px 8px) 50% 92px / 148px 296px no-repeat,
+    #eceeeb;
 }
 .td .td-case > .tp {
   /* The top, with a vent over the back half. */
-  background: repeating-linear-gradient(90deg, #1f2729 0 2px, transparent 2px 7px) 50% 18% / 148px 150px no-repeat, #2b3436;
+  background: repeating-linear-gradient(90deg, #c3c9c4 0 2px, transparent 2px 7px) 50% 18% / 148px 150px no-repeat, #fbfcfa;
 }
 
 /* The walls seen through the opening: the tray the board is screwed to, the
@@ -287,7 +288,7 @@
 .td[data-live] .td-part:hover .f::after {
   background: color-mix(in srgb, var(--color-silk) 12%, transparent);
 }
-/* Usually responsible for the chosen symptom: washed in ruler yellow and
+/* Usually responsible for the chosen symptom: washed in yellow and
    outlined, so it reads by shape as well as by colour. */
 .td .td-part[data-suspect] .f::after {
   background: color-mix(in srgb, var(--color-marker) 34%, transparent);
@@ -439,7 +440,7 @@
   color: var(--color-graphite);
 }
 /* The mark beside a part that is usually responsible: an exclamation in a
-   ruler-yellow disc on the number's corner. */
+   yellow disc on the number's corner. */
 .td-mark,
 .td .td-part[data-suspect] .td-num::after {
   content: '!';
@@ -456,7 +457,7 @@
   font-size: 11px;
   font-weight: 800;
   line-height: 1;
-  box-shadow: 0 0 0 2px var(--color-mat);
+  box-shadow: 0 0 0 2px var(--color-ground);
 }
 .td .td-part[data-suspect] .td-num { position: relative; }
 /* Chosen and usually responsible at once: the yellow number keeps a signal
@@ -465,25 +466,30 @@
 .td .td-part[data-chosen][data-suspect] .td-num {
   box-shadow: 0 0 0 2px var(--color-graphite), 0 0 0 4.5px var(--color-signal);
 }
-.td .td-part[data-chosen] .td-num::after,
-.td-chip[aria-pressed='true'] .td-mark {
+.td .td-part[data-chosen] .td-num::after {
   box-shadow: 0 0 0 2px var(--color-signal);
+}
+.td-chip[aria-pressed='true'] .td-mark {
+  box-shadow: 0 0 0 2px var(--color-action);
+}
+.td-chip[data-suspect]:not([aria-pressed='true']) .td-mark {
+  background: var(--color-graphite);
+  color: var(--color-marker);
+  box-shadow: 0 0 0 2px var(--color-marker);
 }
 
 /* ---------- The controls ---------- */
 
-/* A part in the list. Chosen is a signal-orange fill under graphite; usually
-   responsible is a ruler-yellow edge and the mark on its number. A chosen
-   chip keeps its signal edge, and its weight, so choosing one never widens
-   it and pushes the next along. */
-.td-chip[aria-pressed='true'] {
-  border-color: var(--color-signal);
-  background: var(--color-signal);
-  color: var(--color-graphite);
-}
+/* A part in the list. Chosen is filled in graphite; usually responsible is
+   filled in yellow, with the mark on its number. A chosen chip keeps its
+   weight, so choosing one never widens it and pushes the next along. */
 .td-chip[data-suspect]:not([aria-pressed='true']) {
-  border-color: var(--color-ruler);
-  box-shadow: inset 0 0 0 1px var(--color-ruler);
+  background: var(--color-marker);
+}
+.td-chip[aria-pressed='true'] {
+  border-color: var(--color-action);
+  background: var(--color-action);
+  color: var(--color-on-action);
 }
 .td-chip[data-suspect] .td-num {
   border-color: var(--color-marker);
@@ -500,11 +506,10 @@
 }
 .td-chip:not(:disabled):hover,
 .td-btn:not(:disabled):hover {
-  border-color: var(--color-chalk);
+  border-color: var(--color-ink);
 }
 .td-chip[aria-pressed='true']:not(:disabled):hover {
-  border-color: var(--color-signal);
-  background: #ff8a5c;
+  background: var(--color-action-lit);
 }
 
 /* A symptom. Chosen is the same fill, with its dot filled in. */
@@ -515,16 +520,16 @@
   cursor: default;
 }
 .td-choice input:checked + span {
-  border-color: var(--color-signal);
-  background: var(--color-signal);
-  color: var(--color-graphite);
+  border-color: var(--color-action);
+  background: var(--color-action);
+  color: var(--color-on-action);
 }
 .td-choice input:focus-visible + span {
-  outline: 2px solid var(--color-ruler);
+  outline: 2px solid var(--color-mark);
   outline-offset: 3px;
 }
 .td-choice input:not(:disabled):not(:checked) + span:hover {
-  border-color: var(--color-chalk);
+  border-color: var(--color-ink);
 }
 .td-dot {
   width: 14px;
@@ -558,12 +563,12 @@
    the same as the static version's) and the focus ring stays at full
    strength. */
 .td-clear[aria-disabled='true'] {
-  color: color-mix(in srgb, var(--color-chalk) 50%, transparent);
-  text-decoration-color: color-mix(in srgb, var(--color-chalk-dim) 30%, transparent);
+  color: color-mix(in srgb, var(--color-ink) 50%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--color-ink-soft) 30%, transparent);
   cursor: default;
 }
 .td-clear:not(:disabled, [aria-disabled='true']):hover {
-  text-decoration-color: var(--color-chalk);
+  text-decoration-color: var(--color-ink);
 }
 
 /* The line that names the parts usually responsible. Two lines tall
@@ -575,7 +580,7 @@
   min-height: 3.7em;
 }
 
-/* The part's signs of failing, each marked with a tick in ruler yellow. */
+/* The part's signs of failing, each marked with a tick. */
 .td-signs li {
   position: relative;
   margin-top: 6px;
@@ -588,7 +593,7 @@
   top: 0.8em;
   width: 12px;
   height: 2px;
-  background: var(--color-ruler);
+  background: var(--color-mark);
 }
 [dir='rtl'] .td-signs li::before {
   top: 0.92em;
@@ -616,7 +621,7 @@
 }
 
 /* How far open: a ruler, with ticks every tenth and the opened length drawn
-   along it in ruler yellow, and a chalk slide on it. */
+   along it, and a slide on it. */
 .td-range {
   --fill-at: 0;
   -webkit-appearance: none;
@@ -635,10 +640,10 @@
 .td-range::-webkit-slider-runnable-track {
   height: 14px;
   background:
-    linear-gradient(var(--color-ruler), var(--color-ruler)) var(--fill-at) 100% / var(--fill) 3px no-repeat,
-    linear-gradient(var(--color-mat-line), var(--color-mat-line)) 100% 100% / 1px 100% no-repeat,
-    repeating-linear-gradient(to right, var(--color-mat-line) 0 1px, transparent 1px 10%) 0 100% / 100% 8px no-repeat,
-    linear-gradient(var(--color-mat-line), var(--color-mat-line)) 0 100% / 100% 1px no-repeat;
+    linear-gradient(var(--color-mark), var(--color-mark)) var(--fill-at) 100% / var(--fill) 3px no-repeat,
+    linear-gradient(var(--color-ink-soft), var(--color-ink-soft)) 100% 100% / 1px 100% no-repeat,
+    repeating-linear-gradient(to right, var(--color-ink-soft) 0 1px, transparent 1px 10%) 0 100% / 100% 8px no-repeat,
+    linear-gradient(var(--color-ink-soft), var(--color-ink-soft)) 0 100% / 100% 1px no-repeat;
 }
 .td-range::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -647,39 +652,30 @@
   height: 34px;
   margin-top: -10px;
   border-radius: 4px;
-  background: linear-gradient(var(--color-graphite), var(--color-graphite)) 50% 50% / 2px 14px no-repeat, var(--color-chalk);
+  background: linear-gradient(var(--color-ground), var(--color-ground)) 50% 50% / 2px 14px no-repeat, var(--color-ink);
 }
 .td-range::-moz-range-track {
   height: 14px;
   background:
-    linear-gradient(var(--color-mat-line), var(--color-mat-line)) 100% 100% / 1px 100% no-repeat,
-    repeating-linear-gradient(to right, var(--color-mat-line) 0 1px, transparent 1px 10%) 0 100% / 100% 8px no-repeat,
-    linear-gradient(var(--color-mat-line), var(--color-mat-line)) 0 100% / 100% 1px no-repeat;
+    linear-gradient(var(--color-ink-soft), var(--color-ink-soft)) 100% 100% / 1px 100% no-repeat,
+    repeating-linear-gradient(to right, var(--color-ink-soft) 0 1px, transparent 1px 10%) 0 100% / 100% 8px no-repeat,
+    linear-gradient(var(--color-ink-soft), var(--color-ink-soft)) 0 100% / 100% 1px no-repeat;
 }
 .td-range::-moz-range-progress {
   height: 3px;
   margin-top: 11px;
-  background: var(--color-ruler);
+  background: var(--color-mark);
 }
 .td-range::-moz-range-thumb {
   width: 20px;
   height: 34px;
   border: 0;
   border-radius: 4px;
-  background: linear-gradient(var(--color-graphite), var(--color-graphite)) 50% 50% / 2px 14px no-repeat, var(--color-chalk);
+  background: linear-gradient(var(--color-ground), var(--color-ground)) 50% 50% / 2px 14px no-repeat, var(--color-ink);
 }
-/* The handle is drawn in the mat's ink, so on the light bench it turns dark
-   and its grip line pale. */
-html[data-lamp='on'] .td-range::-webkit-slider-thumb {
-  background: linear-gradient(var(--color-mat), var(--color-mat)) 50% 50% / 2px 14px no-repeat, var(--color-chalk);
-}
-html[data-lamp='on'] .td-range::-moz-range-thumb {
-  background: linear-gradient(var(--color-mat), var(--color-mat)) 50% 50% / 2px 14px no-repeat, var(--color-chalk);
-}
-
 /* A wide but short screen (a 1366×768 or 1280×800 laptop): the two-column
    drawing takes the smaller step, so the whole computer is on screen when
-   the visitor arrives from the bench. */
+   the visitor arrives from the first screen. */
 @media (min-width: 1280px) and (max-height: 860px) {
   .td-frame { --s: 0.66; --floor: 84px; --stage-h: 407px; }
 }

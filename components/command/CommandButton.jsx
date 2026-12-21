@@ -4,8 +4,7 @@ import './command.css';
 import { useEffect, useRef, useState } from 'react';
 
 // The command menu: jump to any page or exhibit, switch the language, copy the
-// email address, work the lamp and Effects. It opens from the search button at
-// the end of the nav, or Ctrl+K (⌘K on a Mac) anywhere.
+// email address, switch Effects. It opens from the search button in the header, or Ctrl+K (⌘K on a Mac) anywhere.
 //
 // Only this button and the shortcut load with the page. The menu itself
 // (CommandMenu) is fetched once the page has settled, so a phone's first tap
@@ -65,7 +64,7 @@ export default function CommandButton({ lang, words }) {
         onClick={() => window.dispatchEvent(new Event('commandmenu'))}
         onPointerEnter={prefetch}
         onFocus={prefetch}
-        className="ms-auto inline-flex h-11 min-w-11 items-center justify-center gap-2 px-1.5 text-chalk-dim transition-colors [-webkit-tap-highlight-color:transparent] hover:text-chalk md:ms-1"
+        className="inline-flex size-11 items-center justify-center rounded-part [-webkit-tap-highlight-color:transparent] hover:bg-ink/10"
       >
         {/* A magnifier, the same one the menu's field shows. */}
         <svg
@@ -76,12 +75,6 @@ export default function CommandButton({ lang, words }) {
           <circle cx="10.5" cy="10.5" r="6" />
           <path d="M15 15l5.5 5.5" />
         </svg>
-        {/* The shortcut, from the width where there is room for it. Its box
-            keeps one width, so the label arriving after the page has loaded
-            moves nothing. */}
-        <kbd aria-hidden="true" className="cm-key hidden w-[3.25rem] md:inline-grid">
-          {keys}
-        </kbd>
       </button>
       {Menu ? <Menu lang={lang} words={words} open={open} onClose={() => setOpen(false)} /> : null}
     </>

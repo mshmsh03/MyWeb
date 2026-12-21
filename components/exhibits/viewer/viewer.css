@@ -3,9 +3,8 @@
 
    The laptop's screen, grown into a browser window: two client sites in
    tabs, each shown as a screenshot of its real page in the language and at
-   the size the visitor picks. The window is a device, so it is graphite and
-   casts the one soft shadow; the address bar and the page are light, like
-   every screen on the bench.
+   the size the visitor picks. The window is a device, so it has the pale
+   shell of the laptop it grew out of and casts the one soft shadow.
 
    The window is a size container: its tabs, its address and the tips on
    the marks fit themselves to the window rather than to the page, because
@@ -20,8 +19,10 @@
   margin-inline: auto;
   padding: 0 6px 6px;
   border-radius: 10px;
-  background: var(--color-graphite);
-  box-shadow: var(--shadow-device);
+  background: #fbfcfa;
+  box-shadow:
+    inset 0 0 0 1px rgb(20 25 26 / 0.08),
+    var(--shadow-device);
 }
 /* A phone is narrower than a 390px screen here, so the whole of it fits a
    desktop window's height and the column of a phone. Padding is not
@@ -52,7 +53,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #3a4547;
+  background: #c3c9c4;
 }
 .vw-tabs {
   display: flex;
@@ -69,7 +70,7 @@
   border: 0;
   border-radius: 8px 8px 0 0;
   background: none;
-  color: var(--color-silk-dim);
+  color: var(--color-graphite-soft);
   font: inherit;
   font-size: 0.94rem;
   font-weight: 500;
@@ -78,8 +79,8 @@
 }
 @media (hover: hover) {
   .vw-tab:enabled:not([aria-selected='true']):hover {
-    background: #232b2d;
-    color: var(--color-silk);
+    background: #eceeeb;
+    color: var(--color-graphite);
   }
 }
 /* Without scripts the other tab cannot open, and looks it. */
@@ -103,13 +104,9 @@
   border-radius: 0 0 2px 2px;
   background: var(--color-signal);
 }
-/* The ring is drawn inside a tab, so it is not cut by the bar below; on the
-   light tab it is graphite. */
+/* The ring is drawn inside a tab, so it is not cut by the bar below. */
 .vw-tab:focus-visible {
   outline-offset: -5px;
-}
-.vw-tab[aria-selected='true']:focus-visible {
-  outline-color: var(--color-graphite);
 }
 
 /* The address bar. The whole field is the link to the live site. */
@@ -304,7 +301,7 @@
   --dx: calc(-1 * var(--off));
   --dy: calc(-1 * var(--off));
 }
-/* Ruler yellow with a graphite rim: the yellow carries on a dark page, the
+/* Yellow with a graphite rim: the yellow carries on a dark page, the
    rim on a light one. */
 .vw-dot {
   display: grid;
@@ -437,10 +434,10 @@
 
 /* The list under the window: the line of an open mark is brought up. */
 .vw-line {
-  color: var(--color-chalk-dim);
+  color: var(--color-ink-soft);
 }
 .vw-line[data-on] {
-  color: var(--color-chalk);
+  color: var(--color-ink);
 }
 
 /* ---------- Motion ----------

@@ -16,7 +16,7 @@ export default function Contact({ t }) {
   const rows = Math.max(3, c.send.rows.length);
   return (
     <>
-      <Band rule={false} className="sm:!pt-18 !pb-0">
+      <Band ground="on-mint" className="!pt-8 !pb-0 sm:!pt-12">
         <PageTitle>{c.title}</PageTitle>
         {/* One string, so one run of text: two runs side by side in a
             paragraph each start where the last one ends, and when the line
@@ -38,17 +38,17 @@ export default function Contact({ t }) {
             <Heading>{c.direct}</Heading>
             <RuledList contained={false} className={LIST}>
               <RuledRow term={c.email}>
-                <TextLink href={`mailto:${EMAIL}`} className="text-chalk">
+                <TextLink href={`mailto:${EMAIL}`} className="text-ink">
                   <span className="ltr-fixed break-all">{EMAIL}</span>
                 </TextLink>
               </RuledRow>
               <RuledRow term={c.phone}>
-                <TextLink href={PHONE_HREF} className="text-chalk">
+                <TextLink href={PHONE_HREF} className="text-ink">
                   <span className="ltr-fixed">{PHONE_DISPLAY}</span>
                 </TextLink>
               </RuledRow>
               <RuledRow term={c.whatsapp}>
-                <TextLink href={WHATSAPP_HREF} className="text-chalk">
+                <TextLink href={WHATSAPP_HREF} className="text-ink">
                   <span className="ltr-fixed">{PHONE_DISPLAY}</span>
                 </TextLink>
               </RuledRow>

@@ -1,4 +1,4 @@
-import '@/components/bench/bench.css';
+import '@/components/showroom/devices.css';
 import './teardown.css';
 import TeardownIsland from './TeardownIsland';
 import TeardownView from './TeardownView';
@@ -14,7 +14,7 @@ import { OPEN_AT_REST, OPEN_STEPS } from './parts';
 // and what the working one (TeardownLive, loaded by TeardownIsland as it
 // nears the screen) replaces, the same size and in the same place.
 //
-// The drawing is made of the bench's boxes (bench.css); what is its own is in
+// The drawing is made of the first screen's boxes (devices.css); what is its own is in
 // teardown.css.
 export default function Teardown({ t, requestHref = '#request' }) {
   // Only the words the teardown uses cross to the browser.

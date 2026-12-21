@@ -13,12 +13,12 @@ import { LANGS, SITES, SIZES, SIZE_KEYS, address, marksOn, shotSrc, site } from 
 
 const latin = (s) => (/^[ -~]+$/.test(s) ? <span className="ltr-fixed">{s}</span> : s);
 
-// The chips of a choice: a real radio group, chosen as a signal fill with a
+// The chips of a choice: a real radio group, chosen as a dark fill with a
 // tick so the state never rests on colour alone.
 function Choice({ legend, name, options, labels, value, onChange, live }) {
   return (
     <fieldset disabled={!live} className="m-0 min-w-0 border-0 p-0">
-      <legend className="label p-0 text-chalk">{legend}</legend>
+      <legend className="label p-0 text-ink">{legend}</legend>
       <div className="mt-3 flex flex-wrap gap-2.5">
         {options.map((key) => (
           <label key={key} className="cursor-pointer has-disabled:cursor-default">
@@ -29,7 +29,7 @@ function Choice({ legend, name, options, labels, value, onChange, live }) {
               {...(live ? { checked: key === value, onChange: () => onChange(key) } : { defaultChecked: key === value })}
               className="peer sr-only"
             />
-            <span className="vw-ease inline-flex min-h-12 items-center gap-2 rounded-part border border-chalk-dim/55 px-4 font-medium text-chalk peer-checked:border-signal peer-checked:bg-signal peer-checked:text-graphite peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-ruler peer-enabled:hover:border-chalk peer-checked:[&>svg]:block peer-[:disabled:not(:checked)]:opacity-60">
+            <span className="vw-ease inline-flex min-h-12 items-center gap-2 rounded-part border border-ink/70 px-4 font-medium text-ink peer-checked:border-action peer-checked:bg-action peer-checked:text-on-action peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-mark peer-enabled:hover:border-ink peer-checked:[&>svg]:block peer-[:disabled:not(:checked)]:opacity-60">
               <svg viewBox="0 0 16 16" className="hidden size-4" aria-hidden="true">
                 <path d="m3 8.5 3.2 3L13 4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -98,7 +98,7 @@ export default function ViewerView({
       </div>
 
       {/* The browser window. `data-frame` is what the laptop's screen grows
-          into when the laptop is chosen on the bench. */}
+          into when the laptop is opened on the first screen. */}
       <div
         ref={frameRef}
         data-frame
@@ -214,7 +214,7 @@ export default function ViewerView({
 
       {/* The same lines, readable without pointing at anything. */}
       <div className="mt-8">
-        <p className="label m-0 text-chalk-dim">{latin(copy.names[siteId])}</p>
+        <p className="label m-0 text-ink-soft">{latin(copy.names[siteId])}</p>
         <ol role="list" className="m-0 mt-3 grid list-none gap-x-8 gap-y-3 p-0 md:grid-cols-3">
           {marks.map((m) => (
             <li key={m.id} className="vw-line vw-ease flex items-start gap-3" data-on={open === m.id ? '' : undefined}>
@@ -231,7 +231,7 @@ export default function ViewerView({
         <p className="display wd-display m-0 text-[1.3rem] leading-tight font-extrabold rtl:leading-normal">{copy.ask}</p>
         <a
           {...requestLinkProps(requestHref, 'website')}
-          className="vw-ease inline-flex min-h-12 items-center rounded-part bg-signal px-5 font-semibold text-graphite hover:bg-[#ff8a5c]"
+          className="vw-ease inline-flex min-h-12 items-center rounded-part bg-action px-5 font-semibold text-on-action hover:bg-action-lit"
         >
           {copy.start}
         </a>

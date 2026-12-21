@@ -4,102 +4,84 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { BASE_PATH, LANGS, NAME, PAGES, SITE, pagePath, routeFromPathname } from '@/lib/site-data';
 import CommandButton from './command/CommandButton';
-import EffectsSwitch from './EffectsSwitch';
-import LampSwitch from './LampSwitch';
 
 // The header lives in the layout, not in each page, so client-side navigation
-// leaves it mounted — it reads the route from the URL (routeFromPathname)
+// leaves it mounted. It reads the route from the URL (routeFromPathname)
 // rather than taking it as a prop.
+//
+// It has no ground of its own: the page's first section runs up behind it
+// (globals.css), so it takes the colour of whatever device is on show. It
+// scrolls away with the page; search, the languages and Effects are in the
+// command menu, a key press away from anywhere.
 
-// The mark under the current page is a short bar in ruler yellow that grows
-// from the reading start, so its origin flips for Arabic and Kurdish. It only
-// grows when motion is on; otherwise it is simply there.
-const MARK =
-  "after:absolute after:inset-x-1 min-[390px]:after:inset-x-2 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ruler in-data-[motion=on]:after:transition-transform after:duration-200 after:content-[''] rtl:after:origin-right";
+// The current page and the current language carry the same underline.
+const HERE = 'underline decoration-[3px] underline-offset-[7px]';
+const LINK = 'inline-flex h-11 items-center text-[0.98rem] font-semibold decoration-2 underline-offset-[7px]';
 
-// The header is the ruler printed along the top edge of the mat: an opaque
-// strip with its ticks standing on the bottom edge. It is sticky from 768px
-// up, three grid cells tall; on a phone it takes two rows (four cells) and
-// scrolls away with the page.
 export default function Header({ lang, menu }) {
   const t = SITE[lang];
-  const pathname = usePathname();
-  const { section, path } = routeFromPathname(pathname);
+  const { section, path } = routeFromPathname(usePathname());
 
   return (
-    <header className="ruler-edge on-grid z-50 bg-mat pb-2 md:sticky md:top-0 md:flex md:h-(--header-h) md:items-center md:pb-3.5">
-      <div className="wrap flex flex-wrap items-center justify-between gap-x-6">
-        {/* The home link. The home page prints the name large across the mat
-            right under it, so where room is short it is left out and Home in
-            the nav does the job. */}
-        <Link
-          href={pagePath(lang, 'index')}
-          prefetch={false}
-          className="ltr-fixed wd-wide hidden min-h-11 items-center text-[0.95rem] leading-tight font-extrabold tracking-[0.01em] uppercase lg:inline-flex"
-        >
-          {NAME}
-        </Link>
+    <header className="relative z-20 pt-1 md:flex md:h-(--header-h) md:items-center md:pt-0">
+      <div className="wrap flex flex-wrap items-center gap-x-5 md:flex-nowrap lg:gap-x-8">
+        {/* The home link: the name, as it is written on everything he signs. */}
+        <div className="me-auto">
+          <Link
+            href={pagePath(lang, 'index')}
+            prefetch={false}
+            aria-current={path === 'index' ? 'page' : undefined}
+            className="ltr-fixed wd-display !inline-flex min-h-12 items-center text-[1.05rem] leading-tight font-extrabold tracking-[-0.01em] whitespace-nowrap"
+          >
+            {NAME}
+          </Link>
+        </div>
 
-        {/* Not prefetched: the pages are small, and prefetching them would
-            fetch every other page's pictures and styles on every visit. The
-            search button for the command menu ends the row; below 390px the
-            links' padding is a little narrower, so it fits there in all three
-            languages. */}
-        <nav className="-mx-1 flex w-full flex-wrap items-center min-[390px]:-mx-2 md:ms-auto md:w-auto">
-          {PAGES.map((p) => {
-            const active = p === section;
-            return (
+        <div className="md:order-last md:-ms-3">
+          <CommandButton lang={lang} words={menu} />
+        </div>
+
+        {/* On a phone the pages and the languages share a second row. Nothing
+            is prefetched: the pages are small, and prefetching them would
+            fetch every other page's pictures and styles on every visit. */}
+        <div className="flex w-full flex-wrap items-center justify-between gap-x-4 md:w-auto md:flex-nowrap md:gap-x-5 lg:gap-x-8">
+          <nav className="flex items-center gap-x-4 md:gap-x-5 lg:gap-x-8">
+            {PAGES.filter((p) => p !== 'index').map((p) => (
               <Link
                 key={p}
                 href={pagePath(lang, p)}
                 prefetch={false}
-                aria-current={active ? 'page' : undefined}
-                className={`relative inline-flex h-11 items-center px-1 text-[0.95rem] font-medium transition-colors min-[390px]:px-2 ${MARK} ${
-                  active ? 'text-chalk after:scale-x-100' : 'text-chalk-dim hover:text-chalk hover:after:scale-x-100'
-                }`}
+                aria-current={p === section ? 'page' : undefined}
+                className={`${LINK} ${p === section ? HERE : 'hover:underline'}`}
               >
                 {t.nav[p]}
               </Link>
-            );
-          })}
-          <CommandButton lang={lang} words={menu} />
-        </nav>
+            ))}
+          </nav>
 
-        {/* On the narrowest phones (320px) the two switches take a row of
-            their own. */}
-        <div className="-mx-1.5 flex w-full flex-wrap items-center justify-between md:w-auto md:gap-4">
-          {/* Each option links to the same page in that language, which is
-              what makes all three indexable. They are plain links, so the
-              switch is a full page load: the page turns over like a mirror
-              into the new direction (the view transition in globals.css),
-              and nothing is prefetched on a phone's data for a switch few
-              visitors make. Each is read out as its code and then the
-              language's own name, in that language. That name is only for
-              screen readers, so it is set in a system face: drawn in the
-              page's Arabic face it would load that font on every English
-              page. */}
-          <div role="group" aria-label={t.langSwitchLabel} className="ltr-fixed flex items-center">
+          {/* Each language is written in itself and links to the same page in
+              that language, which is what makes all three indexable. They are
+              plain links, so the switch is a full page load: the page turns
+              over like a mirror into the new direction (the view transition
+              in globals.css). The two names are set in a system face on the
+              English pages: drawn in the site's Arabic face they would load
+              that font there for two words. On a phone only the other two are
+              listed, so the pages and the languages fit on one row. */}
+          <div role="group" aria-label={t.langSwitchLabel} className="flex items-center gap-x-2 md:gap-x-4" dir="ltr">
             {LANGS.map((l) => (
               <a
                 key={l}
                 href={`${BASE_PATH}${pagePath(l, path)}`}
                 hrefLang={SITE[l].hreflang}
+                lang={SITE[l].hreflang}
                 aria-current={l === lang ? 'true' : undefined}
-                className={`label inline-flex h-11 min-w-11 items-center justify-center px-1.5 !text-[0.85rem] transition-colors ${
-                  l === lang ? 'text-ruler' : 'text-chalk-dim hover:text-chalk'
+                className={`${LINK} min-w-11 justify-center md:min-w-6 ${l === 'en' ? 'font-sans' : 'ltr:font-[Segoe_UI,Tahoma,sans-serif]'} ${
+                  l === lang ? `${HERE} max-md:hidden` : 'hover:underline'
                 }`}
               >
-                {SITE[l].langName}
-                <span className="sr-only font-[sans-serif]" lang={SITE[l].hreflang} dir={SITE[l].dir}>
-                  {' '}
-                  {SITE[l].selfName}
-                </span>
+                {l === 'en' ? <abbr title={SITE.en.selfName} className="no-underline">EN</abbr> : SITE[l].selfName}
               </a>
             ))}
-          </div>
-          <div className="flex items-center">
-            <LampSwitch label={t.lamp} />
-            <EffectsSwitch label={t.effects} />
           </div>
         </div>
       </div>

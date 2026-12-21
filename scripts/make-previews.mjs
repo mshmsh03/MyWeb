@@ -1,11 +1,11 @@
 // Makes the link-preview pictures in public/assets/preview/: one per page and
 // language, 1200×630, the size WhatsApp, Telegram, Facebook and X all crop
-// from. Each is a photograph of the site's own first screen (the name on the
-// mat and the three devices) with the page's name under the name, so the
-// picture cannot drift from what the bench really looks like.
+// from. Each is a photograph of the site's own first screen (the name and the
+// three devices) with the page's name in place of the role, so the picture
+// cannot drift from what the site really looks like.
 //
 // The pictures are committed; the deploy build does not make them, because it
-// has no browser. Run this by hand after the bench or a page name changes:
+// has no browser. Run this by hand after the first screen or a page name changes:
 //
 //   npm run build
 //   node scripts/make-previews.mjs        (CHROME=/path/to/chrome if needed)
@@ -59,8 +59,8 @@ const TYPES = {
 const server = createServer((req, res) => {
   let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (!path.startsWith(`${BASE}/`)) return res.writeHead(404).end();
-  path = normalize(path.slice(BASE.length)).replace(/^(\.\.[/\\])+/, '');
   if (path.endsWith('/')) path += 'index.html';
+  path = normalize(path.slice(BASE.length)).replace(/^(\.\.[/\\])+/, '');
   const file = join(OUT, path);
   if (!existsSync(file)) return res.writeHead(404).end();
   res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
@@ -144,37 +144,28 @@ await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceSc
 // Motion off, so every device is at rest in its set pose.
 await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }, s);
 
-// What turns the home page's first screen into the picture: the header and
-// everything below the bench go, the role line becomes the page's name, and
-// the bench is set in the middle of the frame.
-async function compose(name, PAD_TOP) {
-  // Wait for the page's script to take over the bench (MotionRoot marks it),
-  // so React does not redraw the bench after it has been changed here.
+// Which device each page's picture shows; the home page shows the website.
+const DEVICE = { projects: 'websites', 'projects/qasa': 'pos', about: 'hardware', contact: 'pos' };
+
+// What turns the home page's first screen into the picture: the header, the
+// words and buttons and everything below go, the role line becomes the page's
+// name, and the strip of devices stays along the foot.
+async function compose(name, device) {
+  // Wait for the page's script to take over (MotionRoot marks it), so React
+  // does not redraw the screen after it has been changed here.
   for (let i = 0; i < 100 && document.documentElement.dataset.hydrated !== '1'; i++) {
     await new Promise((r) => setTimeout(r, 50));
   }
+  if (device) document.querySelector(`[name="on-show"][value="${device}"]`).click();
   const style = document.createElement('style');
-  style.textContent = `header, a[href="#main"], footer, main > :not(.preview-bench), ul.bench ~ * { display: none !important; }`;
+  style.textContent = `
+    header, a[href="#main"], footer, main > :not(.showroom), .show-say, .show-act { display: none !important; }
+    .show-grid { --s: 1.12 !important; min-height: 602px !important; }
+    .show-name { padding-top: 34px !important; }
+    .show-stage .dev { --floor: 94px !important; }
+    .show-role { font-size: ${name ? 40 : 27}px !important; font-weight: 800 !important; line-height: 1.25; }
+    [dir='rtl'] .show-role { font-family: var(--font-kufi), sans-serif; }`;
   document.head.append(style);
-  const maker = document.querySelector('.maker-wrap');
-  const bench = [...document.querySelector('main').children].find((c) => c.contains(maker));
-  bench.classList.add('preview-bench');
-  bench.style.setProperty('padding-top', `${PAD_TOP}px`, 'important');
-
-  // The site's utilities are in a cascade layer and use !important, which
-  // only an inline !important outranks.
-  const role = maker.querySelector('p.label');
-  const rtl = document.documentElement.dir === 'rtl';
-  const set = (p, v) => role.style.setProperty(p, v, 'important');
-  set('margin-top', '20px');
-  set('color', '#F2D24B');
-  set('font-size', name ? '38px' : '28px');
-  set('line-height', '1.25');
-  set('font-weight', '800');
-  if (rtl) {
-    set('font-family', 'var(--font-kufi), sans-serif');
-    set('letter-spacing', 'normal');
-  }
   if (name) {
     // A Latin name (Qasa POS) keeps its own direction without moving off the
     // reading start.
@@ -184,11 +175,13 @@ async function compose(name, PAD_TOP) {
       span.style.fontFamily = 'var(--font-archivo), sans-serif';
     }
     span.textContent = name;
-    role.replaceChildren(span);
+    document.querySelector('.show-role').replaceChildren(span);
   }
   return Promise.all([
     document.fonts.ready,
-    ...[...document.images].map((i) => (i.complete ? null : new Promise((r) => (i.onload = i.onerror = r)))),
+    ...[...document.images]
+      .filter((i) => i.closest('.showroom'))
+      .map((i) => (i.complete ? null : new Promise((r) => (i.onload = i.onerror = r)))),
   ]).then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 }
 
@@ -209,7 +202,7 @@ for (const lang of LANGS) {
     const name = pageName(lang, page);
     const { exceptionDetails } = await send(
       'Runtime.evaluate',
-      { expression: `(${compose})(${JSON.stringify(name)}, 48)`, awaitPromise: true },
+      { expression: `(${compose})(${JSON.stringify(name)}, ${JSON.stringify(DEVICE[page] ?? null)})`, awaitPromise: true },
       s,
     );
     if (exceptionDetails) throw new Error(`make-previews: ${lang}/${page}: ${exceptionDetails.exception?.description}`);

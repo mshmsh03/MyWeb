@@ -1,6 +1,6 @@
 import { NAME, pagePath } from '@/lib/site-data';
 import RequestBuilder from '@/components/RequestBuilder';
-import { Band, Icon, Name, PageTitle, RULE_TOP, TextLink } from '@/components/sections';
+import { Band, Icon, Name, PageTitle, TextLink } from '@/components/sections';
 import './about.css';
 
 // The clients named in the work, in the order they first appear. Read from
@@ -8,7 +8,7 @@ import './about.css';
 const CLIENT_JOBS = ['ellinSite', 'bvSite', 'chrispySite', 'krofi'];
 
 // The facts about him, laid out as the specification plate on the back of a
-// device: a light plate of label-and-value rows, riveted to a graphite back
+// device: a light plate of label-and-value rows, riveted to a pale back
 // panel with its vents, fan and power inlet beside it.
 export default function About({ lang, t }) {
   // The name is the plate's heading, so the rows start with what he does.
@@ -26,7 +26,7 @@ export default function About({ lang, t }) {
           </span>
         ))}
         <br />
-        <TextLink href={pagePath(lang, 'projects')} screen>
+        <TextLink href={pagePath(lang, 'projects')}>
           {t.home.allJobs}
           <Icon name="arrow" />
         </TextLink>
@@ -36,15 +36,15 @@ export default function About({ lang, t }) {
 
   return (
     <>
-      <Band rule={false} className="sm:!pt-18 !pb-12 sm:!pb-24">
+      <Band ground="on-sun" className="!pt-8 sm:!pt-12">
         <PageTitle>{t.about.title}</PageTitle>
 
-        <div className="relative mt-10 grid max-w-[1008px] gap-5 rounded-[14px] bg-graphite p-5 shadow-[0_26px_40px_-16px_rgb(var(--drop)/calc(0.8*var(--drop-k)))] sm:mt-14 sm:gap-6 sm:p-6 md:grid-cols-[minmax(0,1fr)_168px]">
+        <div className="relative mt-10 grid max-w-[1008px] gap-5 rounded-card bg-[#fbfcfa] p-5 shadow-(--shadow-device) sm:mt-14 sm:gap-6 sm:p-6 md:grid-cols-[minmax(0,1fr)_168px]">
           {/* Screw heads in the panel's corners. */}
           <span aria-hidden="true" className="about-screws pointer-events-none absolute inset-[3px] sm:inset-3" />
 
-          <div className="on-screen rounded-[6px] bg-[#e9eeea] p-5 text-graphite ring-1 ring-black/10 sm:p-8">
-            <p className="wd-display m-0 text-[clamp(1.25rem,2.4vw,1.7rem)] leading-tight font-black uppercase">
+          <div className="on-screen rounded-part bg-white p-5 text-graphite ring-1 ring-black/10 sm:p-8">
+            <p className="wd-display m-0 text-[clamp(1.25rem,2.4vw,1.7rem)] leading-tight font-black">
               <span className="sr-only">{t.about.name}: </span>
               <span className="ltr-fixed">{NAME}</span>
             </p>
@@ -71,9 +71,7 @@ export default function About({ lang, t }) {
         </div>
       </Band>
 
-      <div className={RULE_TOP}>
-        <RequestBuilder t={t.ticket} r={t.request} />
-      </div>
+      <RequestBuilder t={t.ticket} r={t.request} />
     </>
   );
 }

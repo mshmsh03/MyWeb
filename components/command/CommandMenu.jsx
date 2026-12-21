@@ -4,11 +4,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { BASE_PATH, EMAIL, LANGS, SITE, pagePath, routeFromPathname } from '@/lib/site-data';
-import { lampOn, switchLamp } from '../LampSwitch';
 import { effectsOn, setEffects } from '../MotionRoot';
 
 // The command menu, loaded the first time it is opened (CommandButton). A small
-// device laid over the dimmed bench: a field that narrows the list as the
+// device laid over the dimmed page: a field that narrows the list as the
 // visitor types, and the list, in groups. It is a modal dialog, so the page
 // behind is out of reach until it closes, and focus goes back where it was.
 //
@@ -49,8 +48,8 @@ export default function CommandMenu({ lang, words, open, onClose }) {
   const list = useRef(null);
   const [query, setQuery] = useState('');
   const [copied, setCopied] = useState(false);
-  // The lamp and Effects as they were when the menu opened.
-  const [on, setOn] = useState({ lamp: false, effects: false });
+  // Effects as it was when the menu opened.
+  const [on, setOn] = useState({ effects: false });
   const { path } = routeFromPathname(usePathname());
   const id = useId();
 
@@ -59,7 +58,7 @@ export default function CommandMenu({ lang, words, open, onClose }) {
     if (open && !d.open) {
       setQuery('');
       setCopied(false);
-      setOn({ lamp: lampOn(), effects: effectsOn() });
+      setOn({ effects: effectsOn() });
       // On a phone the list opens without the keyboard over half of it: the
       // list takes focus, and the field waits to be tapped. (A dialog gives
       // focus to the first control inside it unless one is marked autofocus;
@@ -97,7 +96,6 @@ export default function CommandMenu({ lang, words, open, onClose }) {
         terms: `${l} ${SITE[l].hreflang} ${LANG_TERMS[l]}`,
       })),
       { key: 'email', group: 'contact', label: words.copyEmail, copy: true, terms: `email mail ${EMAIL}` },
-      { key: 'lamp', group: 'settings', label: words.lamp, setting: 'lamp', terms: 'lamp light dark' },
       { key: 'effects', group: 'settings', label: words.effects, setting: 'effects', terms: 'effects motion animation' },
     ],
     [lang, path, words],
@@ -122,7 +120,7 @@ export default function CommandMenu({ lang, words, open, onClose }) {
   const close = () => dialog.current?.close();
 
   // A section of the home page. Already there, the menu brings it up and its
-  // heading takes focus, as choosing a device on the bench does; from another
+  // heading takes focus, as a device's Try it does; from another
   // page the link goes to it.
   const toExhibit = (e, exhibit) => {
     const section = document.getElementById(exhibit);
@@ -150,11 +148,10 @@ export default function CommandMenu({ lang, words, open, onClose }) {
     );
   };
 
-  // The lamp and Effects change the whole page, so the menu goes first; the
-  // lamp's light then comes from its bulb in the header.
-  const toggle = (setting) => {
+  // Effects changes the whole page, so the menu goes first.
+  const toggle = () => {
     close();
-    requestAnimationFrame(() => (setting === 'lamp' ? switchLamp() : setEffects(!effectsOn())));
+    requestAnimationFrame(() => setEffects(!effectsOn()));
   };
 
   const onKeyDown = (e) => {
@@ -218,7 +215,7 @@ export default function CommandMenu({ lang, words, open, onClose }) {
       );
     }
     return (
-      <button type="button" data-item className="cm-item" aria-pressed={on[it.setting]} onClick={() => toggle(it.setting)}>
+      <button type="button" data-item className="cm-item" aria-pressed={on[it.setting]} onClick={toggle}>
         <span>{it.label}</span>
         <span className="cm-switch" aria-hidden="true" />
       </button>
@@ -226,7 +223,7 @@ export default function CommandMenu({ lang, words, open, onClose }) {
   };
 
   return (
-    // A click on the dimmed bench around the device closes it.
+    // A click on the dimmed page around the device closes it.
     <dialog
       ref={dialog}
       className="cm"
