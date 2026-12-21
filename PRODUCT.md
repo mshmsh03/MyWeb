@@ -18,11 +18,11 @@ The personal site of Mustafa Deari Ahmed. It presents Mustafa's software and har
 
 ## Positioning
 
-Mustafa works on both software and hardware: websites (including multilingual Arabic and Kurdish sites), point-of-sale systems for shops, and diagnosing and repairing computers. Most student portfolios show one side only. This site's answer is to let the visitor operate the evidence instead of reading claims about it: everything the site says Mustafa can build, the visitor can use. The site is a workbench with three working devices: a laptop showing the real client websites, a till that rings up and prints a sale, and a computer that comes apart part by part. Each one ends in the same action: a request to Mustafa.
+Mustafa works on both software and hardware: websites (including multilingual Arabic and Kurdish sites), point-of-sale systems for shops, and diagnosing and repairing computers. Most student portfolios show one side only. This site's answer is to let the visitor operate the evidence instead of reading claims about it: everything the site says Mustafa can build, the visitor can use. The site is a showroom with three working devices, one on show at a time: a laptop showing the real client websites, a till that rings up and prints a sale, and a computer that comes apart part by part. Each one ends in the same action: a request to Mustafa.
 
 ## Operating Context
 
-Five pages in three languages (English, Arabic and Kurdish Sorani): Home, Projects, the Qasa POS page under Projects, About and Contact, plus a 404 page and an offline page. The home page carries the bench, the three exhibits (the site viewer, the live till and the teardown), a short list of work and the request builder. Further features: a transition between the Projects card and the Qasa page, link previews for WhatsApp and Instagram, a scroll mark on the header's ruler, a lamp switch for a light and a dark bench (the site opens on the dark one), a command menu (the search button or Ctrl+K), sound for the till (off until the visitor turns it on), and installing the site so it works offline.
+Five pages in three languages (English, Arabic and Kurdish Sorani): Home, Projects, the Qasa POS page under Projects, About and Contact, plus a 404 page and an offline page. The home page carries the first screen (one device at a time, on its service's colour), the three exhibits (the site viewer, the live till and the teardown), three jobs as large pictures and the request builder. Further features: a transition between the Projects card and the Qasa page, link previews for WhatsApp and Instagram, a command menu (the search button or Ctrl+K) that also holds the languages and the Effects switch, sound for the till (off until the visitor turns it on), and installing the site so it works offline.
 
 Services offered: website development (including multilingual sites), point-of-sale systems, and hardware maintenance and repair. Work referenced on the site: the Ellin Company and Bright Volition websites; Qasa POS, a sample point-of-sale system that shows what Mustafa can build for a client; Chrispy POS, the version of Qasa built for a client's kiosk; the Chrispy menu website; and print work (the Krofi rebrand and menu, the Chrispy printed menu, the Ellin business card, the Ellin and Bright Volition company profiles).
 
@@ -36,7 +36,7 @@ The owner's standing content decisions (2026-10-08 and earlier), which the desig
 
 Name: Mustafa Deari Ahmed, written in Latin in every language. Motto, kept from the first site: "Built by hand, deployed with intent." It is shown in English on every page; whether it stays in English on the Arabic and Kurdish pages is still the owner's to decide.
 
-On 2026-10-08 the owner retired the terminal identity and then rejected the job-ticket book that replaced it as too simple. The brief since then: a site that is interactive and unique, with many working features that show what Mustafa can build; not a template, not technical, not plain, and with no pointless moving background. The site is now "The Bench" (see `DESIGN.md`). The primary action on every page is to send a request, written in the request builder, on WhatsApp. English, Arabic and Kurdish Sorani are kept in step.
+On 2026-10-08 the owner retired the terminal identity and then rejected the job-ticket book that replaced it as too simple. The brief since then: a site that is interactive and unique, with many working features that show what Mustafa can build; not a template, not technical, not plain, and with no pointless moving background. The first answer was "The Bench" (live from 2026-10-13); on 2026-12-22 the owner chose "The Showroom" to replace it (see `DESIGN.md` and `docs/decisions.md`). The primary action on every page is to send a request, written in the request builder, on WhatsApp. English, Arabic and Kurdish Sorani are kept in step.
 
 ## Evidence on Hand
 
@@ -48,7 +48,7 @@ Still to come from the owner: the repairs Mustafa actually does (until then the 
 
 - Show, do not claim: anything the site says Mustafa can build, the visitor can operate.
 - Lead with real work over aspirational claims; every project referenced exists.
-- Present software and hardware as one skill set: every device on the bench ends in the same request.
+- Present software and hardware as one skill set: every device ends in the same request.
 - Keep the way to get in touch quick and visible on every page.
 - Speak to both a paying client's practical need and an employer's judgement of skill, without leaning towards either.
 - Work first on a budget Android phone on a slow connection, in all three languages, by touch, by keyboard and with a screen reader.

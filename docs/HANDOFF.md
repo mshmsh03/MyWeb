@@ -1,4 +1,34 @@
-# Handoff: the interactive redesign ("The Bench")
+# Handoff
+
+## The Showroom (2026-12-22): built on a branch, not live
+
+- Branch `redesign/showroom`, cut from `main` at f66a35d. Local only: not
+  pushed, not merged. It goes live when the owner says so.
+- What it is: `DESIGN.md`. Why, and what was turned down: `docs/decisions.md`.
+- Everything below this section was written for the Bench. The rules, the way
+  to build and check, and the notes on history, offline and speed still hold.
+  What it says about the mat, its grid, the lamp, the ruler, the sticky header
+  and `components/bench/` does not.
+- After changing the first screen or a page title: build, run
+  `node scripts/make-previews.mjs`, build again.
+- `.impeccable/design.json` and the brief beside it still describe the Bench.
+
+**Checked, 2026-12-22.** 37 tests, the build, 180/182/183KB of JavaScript on
+the home page (en/ar/ku) of 200KB. Home in English and Kurdish, Projects and
+Contact in English, Qasa in Arabic and About in Kurdish: every button, link and
+Tab stop, and automatic accessibility rules, with no failure. Looked at in
+Chrome: home at 360, 390, 1366 and 1440px (en, ku) and 768px (ar); the other
+pages at 1440px, Projects (ar) and About (ku) at 360px; the 404 and the Kurdish
+offline page.
+
+**Not checked.** Firefox, Safari, a real phone, a screen reader by ear, and the
+loading time on a slow phone (the Bench stood at the 2.5s limit).
+
+**New wording for the owner to read** (`showroom` and `preview` in each copy
+file): the button "Try it", the three titles and two of the three sentences on
+the first screen, and the descriptions of the link-preview pictures.
+
+# The interactive redesign ("The Bench"), 2026-10
 
 Where the work stands, so it can be picked up in another session. Read this,
 then `docs/interactive-redesign-spec.md` (the specification the build

@@ -3,9 +3,9 @@
 Personal portfolio site for Mustafa Deari Ahmed, Computer Engineering
 student — software & hardware.
 
-> The redesign ("The Bench") has been live since 2026-10-13. Before changing
-> anything, read [`docs/HANDOFF.md`](docs/HANDOFF.md): the rules the site
-> follows, how to check it and what is waiting on the owner.
+> Before changing anything, read [`docs/HANDOFF.md`](docs/HANDOFF.md) (the
+> rules the site follows, how to check it, what is waiting on the owner),
+> [`DESIGN.md`](DESIGN.md) and [`docs/decisions.md`](docs/decisions.md).
 
 **Live:** https://mshmsh03.github.io/MyWeb/
 
@@ -14,8 +14,8 @@ student — software & hardware.
 - [Next.js](https://nextjs.org) (App Router), exported as static HTML — no
   Node server runs in production
 - [Tailwind CSS v4](https://tailwindcss.com), no component library — the
-  bench (a cutting mat with working devices on it, drawn with CSS 3D
-  transforms) is hand-built; no WebGL and no animation library
+  three working devices are hand-built with CSS 3D transforms; no WebGL and
+  no animation library
 - Fonts are fetched at build time by `next/font` and served from the site's
   own files; no visitor's browser calls a font host
 - Hosted on GitHub Pages as a project page (`/MyWeb/` base path)
@@ -47,10 +47,10 @@ toggled client-side.
 | --- | --- |
 | `app/[lang]/_content/` | Every word on the site, one file per language (`copy.en.js`, `copy.ar.js`, `copy.ku.js`), all the same shape; the till's own words are in `till.{en,ar,ku}.js`, because it switches language by itself |
 | `app/[lang]/_pages/` | The page layouts, one per page, shared by all three languages |
-| `components/bench/` | The first screen: the name on the mat and the three devices, drawn as CSS 3D boxes |
+| `components/showroom/` | The first screen: one device in front of the name, chosen from a strip, each on its own colour. The devices are CSS 3D boxes |
 | `components/exhibits/` | The three working devices: the site viewer, the till and the teardown. Each loads its code only when the visitor nears it |
 | `components/command/` | The command menu: the search button in the header (and Ctrl+K), and the menu, which loads when it is first wanted |
-| `components/LampSwitch.jsx` | The lamp in the header: switches between the dark bench and the light one |
+| `components/WorkCards.jsx` | The projects with a picture, as large coloured cards (Home and Projects) |
 | `components/PageMorph.jsx` | Carries a project's screen between Projects and the project's own page, both ways, including Back and Forward |
 | `components/RequestBuilder.jsx` | The request a visitor writes, shown as a chat message, which opens in their own WhatsApp or email |
 | `components/sections.jsx` | The shared vocabulary the pages are built from: headings, ruled lists, links, browser windows and device screens |
