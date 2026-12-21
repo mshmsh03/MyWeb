@@ -12,6 +12,34 @@
         ],
         "createdAt": "2026-12-21T23:20:29.159Z",
         "reason": "An ordinary drop shadow under the device card (22px down, pulled in 14px), tinted by the yellow ground as DESIGN.md asks; not a glow."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "components/exhibits/till/till.css"
+        ],
+        "createdAt": "2026-12-21T23:37:25.040Z",
+        "reason": "The bar carries the product's category colour, matching the dots on the category buttons, as in Qasa POS; it is information, not decoration."
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "*",
+        "files": [
+          "app/globals.css"
+        ],
+        "createdAt": "2026-12-21T23:37:26.589Z",
+        "reason": "The set-down curve overshoots slightly because a device is being put down on the floor; it plays once, and not with Effects off."
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "scripts/404.html",
+          "scripts/offline.html"
+        ],
+        "createdAt": "2026-12-21T23:37:27.793Z",
+        "reason": "The stripes draw the keys and vents of the device on the page, not a background pattern."
       }
     ]
   }
