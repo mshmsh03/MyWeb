@@ -1,7 +1,7 @@
 // Makes the link-preview pictures in public/assets/preview/: one per page and
 // language, 1200×630, the size WhatsApp, Telegram, Facebook and X all crop
 // from. Each is a photograph of the site's own first screen (the name and the
-// three devices) with the page's name in place of the role, so the picture
+// two devices) with the page's name in place of the role, so the picture
 // cannot drift from what the site really looks like.
 //
 // The pictures are committed; the deploy build does not make them, because it
@@ -145,7 +145,7 @@ await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceSc
 await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }, s);
 
 // Which device each page's picture shows; the home page shows the website.
-const DEVICE = { projects: 'websites', 'projects/qasa': 'pos', about: 'hardware', contact: 'pos' };
+const DEVICE = { projects: 'websites', 'projects/qasa': 'pos', about: 'websites', contact: 'pos' };
 
 // What turns the home page's first screen into the picture: the header, the
 // words and buttons and everything below go, the role line becomes the page's

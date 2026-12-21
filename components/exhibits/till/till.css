@@ -887,7 +887,7 @@ html[data-motion] .till-other input:disabled {
 .till-wait p {
   margin: 0;
 }
-/* The request that ends the exhibit, as the viewer's and the teardown's do:
+/* The request that ends the exhibit, as the viewer's does:
    drawn as the outline button, since Charge is the till's one filled action. */
 .till-ask,
 .till-paper-ask {

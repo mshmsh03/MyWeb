@@ -3,14 +3,13 @@ import './showroom.css';
 import { NAME } from '@/lib/site-data';
 import { requestLinkProps } from '@/lib/request';
 import ShowroomStage from './ShowroomStage';
-import { Laptop, Till, Tower } from './devices';
+import { Laptop, Till } from './devices';
 
 // What is on show: each device, the exhibit it opens, the need it fills in on
 // the request builder, and the ground it and its section stand on.
 export const DEVICES = [
   { id: 'websites', need: 'website', kind: 'laptop', ground: 'on-sun', Device: Laptop },
   { id: 'pos', need: 'pos', kind: 'till', ground: 'on-orange', Device: Till },
-  { id: 'hardware', need: 'repair', kind: 'tower', ground: 'on-green', Device: Tower },
 ];
 
 const BUTTON = 'inline-flex min-h-13 items-center justify-center rounded-part px-6 text-center font-bold transition-colors';

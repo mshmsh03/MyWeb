@@ -54,7 +54,7 @@ export default function Contact({ t }) {
               </RuledRow>
             </RuledList>
           </div>
-          <div className={SIDE}>
+          <div className={SIDE} style={{ '--list': c.send.rows.length }}>
             <Heading>{c.send.heading}</Heading>
             <RuledList contained={false} className={LIST}>
               {c.send.rows.map(([term, text]) => (

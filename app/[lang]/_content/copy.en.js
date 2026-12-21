@@ -2,9 +2,7 @@
 // Arabic and Kurdish files beside this one have exactly the same shape.
 
 export default {
-  role: 'Computer Engineering Student — Software & Hardware',
-  offer:
-    'I build and deploy websites in English, Arabic and Kurdish, build point-of-sale systems for shops, and diagnose and repair hardware.',
+  role: 'Computer Engineering Student',
 
   more: 'Read more',
 
@@ -15,7 +13,6 @@ export default {
     jobs: {
       website: 'Website',
       pos: 'POS system',
-      repair: 'Hardware repair',
       hire: 'Job or internship offer',
     },
     details: 'Details',
@@ -27,9 +24,9 @@ export default {
     message: { hello: 'Hello Mustafa,', from: 'This is', need: 'I need:', join: ', ' },
   },
 
-  // The first screen: the three devices and their two actions.
+  // The first screen: the two devices and their two actions.
   showroom: {
-    devices: { websites: 'Websites', pos: 'Point of sale', hardware: 'Hardware' },
+    devices: { websites: 'Websites', pos: 'Point of sale' },
     start: 'Start a request',
     open: 'Try it',
     // What each device is, beside it.
@@ -41,10 +38,6 @@ export default {
       pos: {
         title: 'A till built around your shop',
         text: 'In Kurdish, Arabic and English. Works without internet.',
-      },
-      hardware: {
-        title: 'Hardware, diagnosed and repaired',
-        text: 'I take on diagnosis, part replacement and maintenance.',
       },
     },
   },
@@ -92,85 +85,6 @@ export default {
     subject: 'Request from your website',
   },
 
-  // The teardown (the computer's exhibit).
-  teardown: {
-    open: 'Open the computer',
-    close: 'Close',
-    openAll: 'Open',
-    // What a screen reader says for the slider's position; {n} is how far
-    // open, in percent, in Latin digits in every language.
-    at: { closed: 'Closed', part: 'Part-way open, {n}%', open: 'Open' },
-    parts: 'Parts',
-    part: {
-      cooler: {
-        name: 'Cooler and fan',
-        does: 'Carries heat away from the processor, so it can keep working at full speed.',
-        signs: [
-          'A fan that is loud, rattles or does not spin',
-          'The computer gets hot and slows down',
-          'It switches itself off when it is working hard',
-        ],
-      },
-      memory: {
-        name: 'Memory',
-        does: 'Holds the programs and files that are open, so the processor can reach them quickly.',
-        signs: [
-          'Freezes or error screens at random',
-          'Beeps at start-up and nothing on the screen',
-          'Programs that close by themselves',
-        ],
-      },
-      storage: {
-        name: 'Storage',
-        does: 'Keeps the system, your programs and your files while the computer is off.',
-        signs: [
-          'Slow to start and slow to open files',
-          'Files that will not open or go missing',
-          'Clicking sounds, or the system will not load',
-        ],
-      },
-      psu: {
-        name: 'Power supply',
-        does: 'Turns the power from the wall into the steady power every other part runs on.',
-        signs: [
-          'Will not turn on, or turns off by itself',
-          'Restarts when it is working hard',
-          'A burning smell or a buzzing sound',
-        ],
-      },
-      board: {
-        name: 'Motherboard',
-        does: 'Connects every other part to the processor, so they can work together.',
-        signs: [
-          'Will not turn on, even with a working power supply',
-          'Nothing on the screen and no beeps',
-          'Ports or slots that stop working',
-        ],
-      },
-    },
-    signs: 'Usual signs it is failing',
-    symptoms: 'What is wrong with it?',
-    symptom: {
-      power: 'Will not turn on',
-      slow: 'Very slow',
-      hot: 'Hot or noisy',
-      screen: 'Nothing on the screen',
-    },
-    // The symptom as the visitor would say it, written into the request.
-    report: {
-      power: 'My computer will not turn on.',
-      slow: 'My computer is very slow.',
-      hot: 'My computer is hot or noisy.',
-      screen: 'My computer shows nothing on the screen.',
-    },
-    hint: 'Each one lights up the parts usually responsible.',
-    suspects: 'Usually responsible:',
-    likely: 'often the cause',
-    clear: 'Clear',
-    repairs: 'I take on diagnosis, part replacement and maintenance.',
-    send: 'Send this to Mustafa',
-  },
-
   home: {
     allJobs: 'All projects',
   },
@@ -184,10 +98,6 @@ export default {
       // Word joiners (U+2060) keep the compound on one line.
       title: 'Point\u2060-\u2060of\u2060-\u2060Sale Systems',
       text: 'A till built around your shop, kiosk or restaurant, in Kurdish, Arabic and English. Works without internet.',
-    },
-    {
-      title: 'Hardware Maintenance & Repair',
-      text: 'Diagnosing and resolving hardware issues, including part replacement and device maintenance.',
     },
   ],
 
@@ -315,7 +225,7 @@ export default {
       ['Currently', 'Computer Engineering student at Tishk International University, Erbil.'],
       [
         'What I do',
-        'Experienced in both software and hardware: website development and deployment, point-of-sale systems, and hardware diagnostics and repair (including part replacement).',
+        'Website development and deployment, and point-of-sale systems.',
       ],
       [
         'Why',
@@ -327,7 +237,7 @@ export default {
 
   contact: {
     title: 'Contact',
-    lead: 'Available to help with building, repairing, or troubleshooting your next project.',
+    lead: 'Available to help build your next project.',
     open: 'Open to internship opportunities, freelance work, and collaboration.',
     direct: 'Direct',
     email: 'Email',
@@ -338,7 +248,6 @@ export default {
       rows: [
         ['Website', 'What the business does, which languages it needs, and when it should be live.'],
         ['POS system', 'What you sell, how many counters you have, and which receipt printer you use.'],
-        ['Repair', 'The device and model, what it does or does not do, and when it started.'],
       ],
     },
   },
@@ -347,8 +256,8 @@ export default {
   // Link previews: the description of the picture a shared link shows.
   // {page} is the page's name as the picture prints it.
   preview: {
-    home: 'The name Mustafa with a laptop, a till and an open computer',
-    page: 'The name Mustafa and the page name {page} with a laptop, a till and an open computer',
+    home: 'The name Mustafa with a laptop and a till',
+    page: 'The name Mustafa and the page name {page} with a laptop and a till',
   },
   // The command menu (the search button in the header, or Ctrl+K). Pages,
   // services, languages and Effects take the words the site already

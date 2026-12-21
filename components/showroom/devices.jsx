@@ -1,6 +1,6 @@
 import { asset } from '@/lib/site-data';
 
-// The three devices of the first screen, drawn as boxes (see devices.css). They are
+// The two devices of the first screen, drawn as boxes (see devices.css). They are
 // pictures made of elements, so they are hidden from assistive technology;
 // the link around each one carries its name.
 //
@@ -73,48 +73,6 @@ export function Till({ lang }) {
           ft: (
             <span className="screen" data-screen="pos">
               <img src={asset(`/assets/work/${TILL_SHOT[lang]}`)} width="600" height="360" alt="" decoding="async" />
-            </span>
-          ),
-        }}
-      </Box>
-    </>
-  );
-}
-
-// The parts behind the glass, drawn flat on the inside of the panel.
-export function Inside() {
-  return (
-    <span className="inside">
-      <span className="board" />
-      <span className="cooler" />
-      <span className="ram" />
-      <span className="gpu" />
-      <span className="psu" />
-      <span className="drive" />
-    </span>
-  );
-}
-
-export function Tower() {
-  const side = (
-    <>
-      <Inside />
-      <span className="glass" />
-    </>
-  );
-  return (
-    <>
-      <span className="contact" style={{ '--sw': '290px', '--sd': '400px' }} />
-      <Box className="body case">
-        {{
-          lt: (
-            <span className="relative block size-full" data-screen="hardware">
-              {side}
-            </span>
-          ),
-          rt: (
-            <span className="relative block size-full" data-screen="hardware">
-              {side}
             </span>
           ),
         }}

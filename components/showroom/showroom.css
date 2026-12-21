@@ -76,12 +76,11 @@
   display: none;
 }
 .showroom:has([value='websites']:checked) [data-show='websites'],
-.showroom:has([value='pos']:checked) [data-show='pos'],
-.showroom:has([value='hardware']:checked) [data-show='hardware'] {
+.showroom:has([value='pos']:checked) [data-show='pos'] {
   display: contents;
 }
-/* A browser without :has() keeps the first device; the sections below hold
-   the other two. */
+/* A browser without :has() keeps the first device; the section below holds
+   the other. */
 @supports not selector(:has(a)) {
   .show[data-show='websites'] {
     display: contents;
@@ -102,12 +101,9 @@
 .show-stage .dev {
   --floor: 84px;
 }
-/* The three are drawn to one scale; these even out how large they look. */
+/* Both are drawn to one scale; this evens out how large they look. */
 .dev-size-till {
   --fit: 1.06;
-}
-.dev-size-tower {
-  --fit: 0.96;
 }
 .show-stage:hover .dev,
 .show-stage[data-picked] .dev {
@@ -151,7 +147,7 @@
   z-index: 2;
   grid-area: pick;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   min-width: 0;
   margin: 0;

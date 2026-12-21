@@ -4,11 +4,10 @@ import RequestBuilder from '@/components/RequestBuilder';
 import WorkCards from '@/components/WorkCards';
 import SiteViewer from '@/components/exhibits/viewer';
 import Till from '@/components/exhibits/till';
-import Teardown from '@/components/exhibits/teardown';
 import { Band, Button, Heading, Icon, Lead } from '@/components/sections';
 
 // What each device of the first screen opens: its working exhibit.
-const EXHIBITS = { websites: SiteViewer, pos: Till, hardware: Teardown };
+const EXHIBITS = { websites: SiteViewer, pos: Till };
 
 export default function Home({ lang, t }) {
   return (

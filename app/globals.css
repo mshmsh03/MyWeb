@@ -3,7 +3,7 @@
 /* ---------- The Showroom ----------
    One device at a time on a strongly coloured ground, the way a showroom
    lights one car. Each service has its own ground: websites yellow, point of
-   sale orange, hardware green. Everything else stands on paper.
+   sale orange. Everything else stands on paper or mint.
 
    The first group below is a ground and what is printed on it. The values
    here are paper's; a section on another ground (.on-sun and the rest, below)
@@ -24,7 +24,6 @@
     --color-graphite-soft: #4a5753; /* secondary text on a screen (7:1 on screen) */
     --color-silk: #f3f6f2;         /* lettering printed on a device body */
     --color-silk-dim: #b5ccc2;     /* quieter lettering on a device body */
-    --color-pcb: #2c6a55;          /* circuit boards */
     --color-marker: #f2d24b;       /* a highlight, as a fill under graphite text */
     --color-signal: #ff6a2b;       /* the action colour inside a device's screen, under graphite text */
     --color-screen: #f7f8f5;       /* the ground of every screen inside a device */
@@ -87,15 +86,6 @@
   --color-line: #c4430c;
   --color-ink-soft: #2b1810;
   --drop: 104 32 4;
-  --drop-k: 0.8;
-}
-.on-green,
-.showroom:has([value='hardware']:checked) {
-  --color-ground: #37ab7e;
-  --color-floor: #309c72;
-  --color-line: #217453;
-  --color-ink-soft: #0d211a;
-  --drop: 4 48 32;
   --drop-k: 0.8;
 }
 .on-mint {

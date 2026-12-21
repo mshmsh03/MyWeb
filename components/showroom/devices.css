@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    THE DEVICES
 
-   Three devices in a pale shell, built from ordinary elements with CSS 3D
+   Two devices in a pale shell, built from ordinary elements with CSS 3D
    transforms. Nothing here is a picture of a device: every face is a box, so
    the screens on them are real HTML, and drawing them costs a budget phone
    almost nothing.
@@ -192,95 +192,6 @@
     repeating-linear-gradient(#c9d0cc 0 1px, transparent 1px 7px) 7px 14px / 30px 26px no-repeat,
     var(--color-screen);
   clip-path: polygon(0 6px, 7.3% 0, 14.6% 6px, 21.9% 0, 29.2% 6px, 36.5% 0, 43.8% 6px, 51.1% 0, 58.4% 6px, 65.7% 0, 73% 6px, 80.3% 0, 87.6% 6px, 94.9% 0, 100% 6px, 100% 100%, 0 100%);
-}
-
-/* ---------- Computer ---------- */
-
-.dev-tower .case { --w: 118px; --h: 236px; --d: 236px; }
-.dev-tower .case .ft {
-  /* The front: a power button and a vent. */
-  background:
-    radial-gradient(circle, var(--color-signal) 0 6px, #c3c9c4 6.5px 7.5px, transparent 8px) 50% 22px / 20px 20px no-repeat,
-    repeating-linear-gradient(#c3c9c4 0 2px, transparent 2px 7px) 50% 60px / 80px 170px no-repeat,
-    #eceeeb;
-}
-/* The side panel is glass, so the parts inside show through it. The same
-   panel is drawn on both sides, and the one facing away is never painted. */
-.dev-tower .case .lt,
-.dev-tower .case .rt {
-  padding: 10px;
-  background: #fbfcfa;
-}
-.dev-tower .case .rt .inside {
-  transform: scaleX(-1);
-}
-.inside {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 2px;
-  background: #0b1011;
-}
-.inside > span {
-  position: absolute;
-  display: block;
-}
-/* The motherboard, and on it the cooler, the memory and the graphics card;
-   the power supply and a drive below. Positions are in the panel's own
-   frame: the front of the case is on the right. */
-.inside .board { inset: 8px 8px 74px 34px; border-radius: 2px; background: var(--color-pcb); }
-.inside .cooler {
-  top: 34px;
-  right: 46px;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, #3a4547 0 9px, transparent 9.5px),
-    repeating-conic-gradient(#1b2224 0 18deg, #283133 18deg 36deg);
-  box-shadow: 0 0 0 4px #1b2224;
-}
-.inside .ram {
-  top: 26px;
-  right: 22px;
-  width: 16px;
-  height: 80px;
-  background: repeating-linear-gradient(90deg, #c9d0cc 0 3px, transparent 3px 5px);
-}
-.inside .gpu {
-  top: 128px;
-  right: 14px;
-  width: 168px;
-  height: 30px;
-  border-radius: 2px;
-  background:
-    radial-gradient(circle, #3a4547 0 4px, #1b2224 4.5px 11px, transparent 11.5px) 30px 50% / 24px 24px no-repeat,
-    radial-gradient(circle, #3a4547 0 4px, #1b2224 4.5px 11px, transparent 11.5px) 104px 50% / 24px 24px no-repeat,
-    #232b2d;
-}
-.inside .psu {
-  bottom: 10px;
-  left: 10px;
-  width: 104px;
-  height: 52px;
-  border-radius: 2px;
-  background: repeating-linear-gradient(90deg, #1b2224 0 3px, #232b2d 3px 6px);
-}
-.inside .drive {
-  bottom: 14px;
-  right: 14px;
-  width: 64px;
-  height: 18px;
-  border-radius: 2px;
-  background: #3a4547;
-}
-.dev-tower .glass {
-  position: absolute;
-  inset: 0;
-  display: block;
-  background: linear-gradient(115deg, rgb(255 255 255 / 0.1), transparent 38%, transparent 70%, rgb(255 255 255 / 0.05));
 }
 
 /* ---------- Bringing one on show ---------- */
