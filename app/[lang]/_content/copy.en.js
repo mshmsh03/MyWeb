@@ -11,8 +11,11 @@ export default {
   ticket: {
     customerHint: 'Your name or business',
     jobs: {
+      idea: 'Help with an idea',
       website: 'Website',
-      pos: 'POS system',
+      pos: 'Till or POS system',
+      system: 'Stock and records system',
+      print: 'Menu, profile, packaging or video',
       hire: 'Job or internship offer',
     },
     details: 'Details',
@@ -24,25 +27,79 @@ export default {
     message: { hello: 'Hello Mustafa,', from: 'This is', need: 'I need:', join: ', ' },
   },
 
-  // The first screen: the two devices and their two actions.
+  // The first screen: what a visitor may need (`tile` in the strip, then
+  // `title` and `text` beside the blocks), in the order of lib/needs.js.
   showroom: {
-    devices: { websites: 'Websites', pos: 'Point of sale' },
+    ask: 'What do you need it to do?',
     start: 'Start a request',
-    open: 'Try it',
-    // What each device is, beside it.
-    show: {
-      websites: {
-        title: 'Websites in three languages',
-        text: 'I build and deploy websites in English, Arabic and Kurdish.',
+    examples: 'See examples',
+    needs: {
+      idea: {
+        tile: 'Your idea',
+        title: 'Bring me the problem',
+        text: 'Every project is different, and that is the part I like. I work out what it needs, then build it.',
       },
-      pos: {
-        title: 'A till built around your shop',
-        text: 'In Kurdish, Arabic and English. Works without internet.',
+      found: {
+        tile: 'Get found',
+        title: 'Get found',
+        text: 'A place online that says who you are, in every language your customers speak.',
+      },
+      sell: {
+        tile: 'Sell',
+        title: 'Sell without the chaos',
+        text: 'Orders, payments and receipts in one place, even when the internet is down.',
+      },
+      track: {
+        tile: 'Keep track',
+        title: 'Keep track of it all',
+        text: 'Stock, orders and numbers that add up, instead of notebooks and memory.',
+      },
+      explain: {
+        tile: 'Explain it',
+        title: 'Make it clear',
+        text: 'Menus, company profiles, packaging and videos people understand quickly.',
       },
     },
   },
 
-  // The site viewer (the laptop's exhibit).
+  // The clients, by the ids in lib/clients.js, and what was made for each.
+  clients: {
+    title: 'Clients',
+    items: {
+      ellin: { name: 'Ellin Company', work: 'Website, business card, letterhead and company profile' },
+      brightVolition: { name: 'Bright Volition', work: 'Website and company profile' },
+      chrispy: { name: 'Chrispy', work: 'Menus, menu website, bag design and till' },
+      krofi: { name: 'Krofi', work: 'Rebrand, printed menu, wall board and till' },
+      warPharmacy: { name: 'War Pharmacy', work: 'Till and kit box design' },
+    },
+  },
+
+  // The work on the home page: the cards (by the ids in lib/jobs.js), the
+  // lines under them, and the two exhibits the cards open.
+  examples: {
+    title: 'Work examples',
+    lead: 'Real things I have made. Open one and use it.',
+    open: 'Try it',
+    cards: {
+      ellinSite: 'A contractor’s website in three languages',
+      qasa: 'A sample shop system you can ring up a sale on',
+      bvSite: 'An engineering firm’s website in three languages',
+    },
+    rows: [
+      ['Krofi', 'Rebrand and printed menu for a sweets kiosk'],
+      ['Chrispy', 'Printed menu, menu website and till for a street-food kiosk'],
+    ],
+    sites: {
+      title: 'Two client websites',
+      text: 'Ellin Company and Bright Volition. Change the language or the size and look round.',
+    },
+    till: {
+      title: 'Ring up a sale',
+      text: 'Qasa is a sample shop system I built. Pick a product, take the money and print the receipt.',
+    },
+  },
+
+  // The site viewer.
   viewer: {
     sites: 'Client sites',
     language: 'Language',
@@ -88,18 +145,6 @@ export default {
   home: {
     allJobs: 'All projects',
   },
-
-  services: [
-    {
-      title: 'Website Development',
-      text: 'Design and development of websites, including multilingual sites supporting Arabic and Kurdish.',
-    },
-    {
-      // Word joiners (U+2060) keep the compound on one line.
-      title: 'Point\u2060-\u2060of\u2060-\u2060Sale Systems',
-      text: 'A till built around your shop, kiosk or restaurant, in Kurdish, Arabic and English. Works without internet.',
-    },
-  ],
 
   jobs: {
     ellinSite: {
@@ -159,7 +204,7 @@ export default {
 
   projects: {
     title: 'Projects',
-    lead: 'Websites, point-of-sale systems and print work built for real businesses.',
+    lead: 'Websites, software, menus and print work built for real businesses.',
     groups: { website: 'Websites', software: 'Software', print: 'Print' },
   },
 
@@ -220,12 +265,11 @@ export default {
   about: {
     title: 'About',
     name: 'Name',
-    clients: 'Clients',
     rows: [
       ['Currently', 'Computer Engineering student at Tishk International University, Erbil.'],
       [
         'What I do',
-        'Website development and deployment, and point-of-sale systems.',
+        'I work out what a business needs, then build it: websites, software for selling and keeping track, menus, company profiles, packaging and videos.',
       ],
       [
         'Why',
@@ -246,8 +290,11 @@ export default {
     send: {
       heading: 'What to send',
       rows: [
+        ['An idea', 'What goes wrong today, who it happens to, and what you want instead.'],
         ['Website', 'What the business does, which languages it needs, and when it should be live.'],
-        ['POS system', 'What you sell, how many counters you have, and which receipt printer you use.'],
+        ['Till or POS system', 'What you sell, how many counters you have, and which receipt printer you use.'],
+        ['Stock and records', 'What you count or write down now, who does it, and the numbers you want to see.'],
+        ['Menu, print or video', 'What it has to explain, who will see it, which languages it needs, and the date you need it by.'],
       ],
     },
   },
@@ -256,17 +303,16 @@ export default {
   // Link previews: the description of the picture a shared link shows.
   // {page} is the page's name as the picture prints it.
   preview: {
-    home: 'The name Mustafa with a laptop and a till',
-    page: 'The name Mustafa and the page name {page} with a laptop and a till',
+    home: 'The name Mustafa with a set of coloured blocks',
+    page: 'The name Mustafa and the page name {page} with a set of coloured blocks',
   },
   // The command menu (the search button in the header, or Ctrl+K). Pages,
-  // services, languages and Effects take the words the site already
-  // uses for them.
+  // examples, languages and Effects take the words the site already uses for
+  // them.
   menu: {
     name: 'Search',
-    hint: 'Pages, services and more',
+    hint: 'Pages, examples and more',
     pages: 'Pages',
-    services: 'Services',
     settings: 'Settings',
     copyEmail: 'Copy the email address',
     copied: 'Copied',

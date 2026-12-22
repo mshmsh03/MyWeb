@@ -10,7 +10,7 @@ import CommandButton from './command/CommandButton';
 // rather than taking it as a prop.
 //
 // It has no ground of its own: the page's first section runs up behind it
-// (globals.css), so it takes the colour of whatever device is on show. It
+// (globals.css), so it takes the colour of whatever is on show. It
 // scrolls away with the page; search, the languages and Effects are in the
 // command menu, a key press away from anywhere.
 

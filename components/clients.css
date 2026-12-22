@@ -1,0 +1,104 @@
+/* The clients' logos, each on the front of a block standing on the page. The
+   parts a block shares with the first screen's (how it stands, its shadow)
+   are in showroom/blocks.css. */
+
+@import './showroom/blocks.css';
+
+.clients {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 16px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stand {
+  --dir: 1;
+  --s: 0.74;
+  --pitch: -13deg;
+  --turn: 24deg;
+  --floor: 36px;
+  --w: 184px;
+  --h: 140px;
+  --d: 64px;
+  --sw: 260px;
+  --sd: 150px;
+  position: relative;
+  display: block;
+  height: 172px;
+  overflow: clip;
+  perspective: 900px;
+  perspective-origin: 50% 0%;
+}
+[dir='rtl'] .stand {
+  --dir: -1;
+}
+[class^='stand-'] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  transform-origin: 0 0;
+  backface-visibility: hidden;
+}
+.stand-ft {
+  display: grid;
+  place-items: center;
+  width: var(--w);
+  height: var(--h);
+  transform: translate3d(calc(var(--w) / -2), calc(-1 * var(--h)), calc(var(--d) / 2));
+  background: #ffffff;
+}
+.stand-tp {
+  width: var(--w);
+  height: var(--d);
+  transform: translate3d(calc(var(--w) / -2), calc(-1 * var(--h)), calc(var(--d) / -2)) rotateX(90deg);
+  background: #f3f5f2;
+}
+.stand-lt,
+.stand-rt {
+  width: var(--d);
+  height: var(--h);
+  background: #dfe3df;
+}
+.stand-lt {
+  transform: translate3d(calc(var(--w) / -2), calc(-1 * var(--h)), calc(var(--d) / -2)) rotateY(-90deg);
+}
+.stand-rt {
+  transform: translate3d(calc(var(--w) / 2), calc(-1 * var(--h)), calc(var(--d) / 2)) rotateY(90deg);
+}
+/* Each logo fills the same box as far as its own shape lets it. */
+.stand-ft img {
+  display: block;
+  width: 136px;
+  height: 112px;
+  object-fit: contain;
+}
+
+@media (min-width: 640px) {
+  .clients {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 24px;
+  }
+  .stand {
+    --s: 0.98;
+    --floor: 46px;
+    height: 226px;
+  }
+}
+@media (min-width: 1024px) {
+  .clients {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .stand {
+    --s: 0.84;
+    height: 200px;
+  }
+}
+@media (min-width: 1280px) {
+  .stand {
+    --s: 0.98;
+    height: 226px;
+  }
+}

@@ -32,9 +32,8 @@ export default function useNearView(margin = '600px') {
   return [ref, near];
 }
 
-// While the first screen grows a device's screen into its exhibit,
-// ShowroomStage marks the page with data-morphing and announces the end with a
-// 'morphend' event. Swapping the exhibit's drawing in the middle of that would
+// While a project's screen is carried across to its own page, PageMorph marks
+// the page with data-morphing and announces the end with a 'morphend' event. Swapping the exhibit's drawing in the middle of that would
 // cut the morph short, so the swap waits for it.
 function afterMorph() {
   if (document.documentElement.dataset.morphing !== '1') return Promise.resolve();

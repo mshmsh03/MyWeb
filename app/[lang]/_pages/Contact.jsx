@@ -13,7 +13,8 @@ const LIST = 'mt-6 lg:row-span-(--list) lg:grid lg:grid-rows-subgrid lg:[&>div]:
 export default function Contact({ t }) {
   const c = t.contact;
   // The direct lines are email, phone and WhatsApp.
-  const rows = Math.max(3, c.send.rows.length);
+  const direct = 3;
+  const rows = Math.max(direct, c.send.rows.length);
   return (
     <>
       <Band ground="on-mint" className="!pt-8 !pb-0 sm:!pt-12">
@@ -32,9 +33,9 @@ export default function Contact({ t }) {
       <Band>
         <div
           className="grid items-start gap-x-12 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-y-0"
-          style={{ '--rows': rows + 1, '--list': rows }}
+          style={{ '--rows': rows + 1 }}
         >
-          <div className={SIDE}>
+          <div className={SIDE} style={{ '--list': direct }}>
             <Heading>{c.direct}</Heading>
             <RuledList contained={false} className={LIST}>
               <RuledRow term={c.email}>

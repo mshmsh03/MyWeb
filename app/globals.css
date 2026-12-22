@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 /* ---------- The Showroom ----------
-   One device at a time on a strongly coloured ground, the way a showroom
-   lights one car. Each service has its own ground: websites yellow, point of
-   sale orange. Everything else stands on paper or mint.
+   The first screen stands on one strong colour, the way a showroom lights one
+   car, and changes it with what the visitor needs: yellow for an idea and for
+   explaining, green for being found, orange for selling, mint for keeping
+   track. Sections and cards further down stand on the same four, or on paper.
 
    The first group below is a ground and what is printed on it. The values
    here are paper's; a section on another ground (.on-sun and the rest, below)
@@ -56,7 +57,7 @@
    Text on every ground is the same graphite (at least 5:1), so a heading or a
    button never changes when what is under it does. Only the quieter text,
    the hairlines and the shadows are tuned to the ground. The first screen
-   changes ground with the device chosen in it (showroom.css). */
+   changes ground with the need chosen in it. */
 :root {
   /* The shadow a device casts: a colour and a strength. */
   --drop: 20 25 26;
@@ -70,8 +71,7 @@
   background-color: var(--color-ground);
   color: var(--color-ink);
 }
-.on-sun,
-.showroom:has([value='websites']:checked) {
+.on-sun {
   --color-ground: #f4d925;
   --color-floor: #e6c90f;
   --color-line: #bfa60a;
@@ -79,8 +79,17 @@
   --drop: 96 74 0;
   --drop-k: 0.8;
 }
+.on-green,
+.showroom:has([value='found']:checked) {
+  --color-ground: #37ab7e;
+  --color-floor: #309c72;
+  --color-line: #1f7a56;
+  --color-ink-soft: #0d211a;
+  --drop: 6 50 34;
+  --drop-k: 0.8;
+}
 .on-orange,
-.showroom:has([value='pos']:checked) {
+.showroom:has([value='sell']:checked) {
   --color-ground: #ff6a2b;
   --color-floor: #f25d1f;
   --color-line: #c4430c;
@@ -88,7 +97,8 @@
   --drop: 104 32 4;
   --drop-k: 0.8;
 }
-.on-mint {
+.on-mint,
+.showroom:has([value='track']:checked) {
   --color-ground: #cfe3da;
   --color-floor: #c0d8cd;
   --color-line: #9dbbae;

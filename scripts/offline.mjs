@@ -86,10 +86,6 @@ export async function writeOffline({ base, fonts, fontFiles }) {
       if (!/nomodule/i.test(m[1] + m[3])) shell.add(m[2]);
     }
     for (const href of attr(html, /<link rel="stylesheet" href="([^"]+)"/g)) shell.add(href);
-    // The pictures on the first screen (the ones the page preloads), so a
-    // home page in another language does not open offline with a hole in
-    // the laptop. Other pictures are saved as they are used.
-    for (const href of attr(html, /<link rel="preload" href="([^"]+)" as="image"/g)) shell.add(href);
   }
   // Chunks the up-front scripts load by themselves, as scripts/js-budget.mjs
   // counts them.

@@ -1,45 +1,55 @@
 import { pagePath } from '@/lib/site-data';
-import Showroom, { DEVICES } from '@/components/showroom/Showroom';
+import Showroom from '@/components/showroom/Showroom';
+import Clients from '@/components/Clients';
 import RequestBuilder from '@/components/RequestBuilder';
-import WorkCards from '@/components/WorkCards';
+import { ExampleCards } from '@/components/WorkCards';
 import SiteViewer from '@/components/exhibits/viewer';
 import Till from '@/components/exhibits/till';
-import { Band, Button, Heading, Icon, Lead } from '@/components/sections';
-
-// What each device of the first screen opens: its working exhibit.
-const EXHIBITS = { websites: SiteViewer, pos: Till };
+import { Band, Button, Heading, Icon, Lead, Name, RuledList, RuledRow } from '@/components/sections';
 
 export default function Home({ lang, t }) {
+  const e = t.examples;
   return (
     <>
-      <Showroom lang={lang} t={t} />
+      <Showroom t={t} />
 
-      {/* One section per device, on the device's own ground: what the service
-          is, then the exhibit that shows it working. The heading takes focus
-          when a device is opened. */}
-      {DEVICES.map(({ id, ground }, i) => {
-        const service = t.services[i];
-        const Exhibit = EXHIBITS[id];
-        return (
-          <Band key={id} id={id} ground={ground}>
-            <Heading focusable>{service.title}</Heading>
-            <Lead className="mt-4">{service.text}</Lead>
-            <div className="mt-10 sm:mt-12">
-              <Exhibit lang={lang} t={t} requestHref="#request" />
-            </div>
-          </Band>
-        );
-      })}
+      <Clients lang={lang} t={t} />
 
-      <Band id="work" rule={false}>
-        <Heading>{t.projects.title}</Heading>
+      {/* The work: the ones that can be opened here as cards, the others as
+          lines, and below them the two exhibits the cards open. */}
+      <Band id="work" rule={false} className="!pt-0">
+        <Heading focusable>{e.title}</Heading>
+        <Lead className="mt-4 text-pretty">{e.lead}</Lead>
         <div className="mt-8 sm:mt-10">
-          <WorkCards lang={lang} t={t} />
+          <ExampleCards lang={lang} t={t} />
         </div>
+        <RuledList className="mt-8">
+          {e.rows.map(([name, text]) => (
+            <RuledRow key={name} term={<Name>{name}</Name>}>
+              {text}
+            </RuledRow>
+          ))}
+        </RuledList>
         <Button href={pagePath(lang, 'projects')} className="mt-8">
           {t.home.allJobs}
           <Icon name="arrow" />
         </Button>
+      </Band>
+
+      <Band id="websites" ground="on-green">
+        <Heading focusable>{e.sites.title}</Heading>
+        <Lead className="mt-4 text-pretty">{e.sites.text}</Lead>
+        <div className="mt-10 sm:mt-12">
+          <SiteViewer lang={lang} t={t} requestHref="#request" />
+        </div>
+      </Band>
+
+      <Band id="pos" ground="on-orange">
+        <Heading focusable>{e.till.title}</Heading>
+        <Lead className="mt-4 text-pretty">{e.till.text}</Lead>
+        <div className="mt-10 sm:mt-12">
+          <Till lang={lang} requestHref="#request" />
+        </div>
       </Band>
 
       <RequestBuilder t={t.ticket} r={t.request} />

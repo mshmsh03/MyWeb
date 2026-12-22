@@ -4,7 +4,7 @@ import TillIsland from './TillIsland';
 import TillView from './TillView';
 import { describe, openingSale } from './sale';
 
-// The live till (the till's exhibit): a sale the visitor can ring up, pay in
+// The live till: a sale the visitor can ring up, pay in
 // dinars or dollars, and print.
 //
 // The server draws the till with its opening sale already rung up, the totals

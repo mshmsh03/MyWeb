@@ -1,5 +1,5 @@
 import { BASE_PATH, asset, pagePath } from '@/lib/site-data';
-import { JOBS, siteUrl } from '@/lib/jobs';
+import { JOBS, job, siteUrl } from '@/lib/jobs';
 import PageMorph from './PageMorph';
 import { Icon, Name, TextLink } from './sections';
 
@@ -14,20 +14,22 @@ import { Icon, Name, TextLink } from './sections';
 // first screen, so it is fetched at once.
 const PICTURED = JOBS.filter((j) => j.shot);
 
+const CARD_TITLE = 'display m-0 leading-[1.1] font-extrabold tracking-[-0.02em] wd-display rtl:leading-[1.45] rtl:tracking-normal';
+
 // The width each picture is drawn at, for the browser to choose a file by.
 const SIZES = {
   website: '(min-width: 1024px) 760px, 90vw',
   software: '(min-width: 1024px) 860px, 90vw',
 };
 
-function Picture({ j, lang, alt, first, className }) {
+function Picture({ j, lang, alt, first, sizes = SIZES[j.kind], className }) {
   const [width, height] = j.shot.size;
   const src = `/assets/work/${j.shot[lang]}`;
   return (
     <img
       src={asset(src)}
       srcSet={[...j.shot.copies[lang].map(([file, w]) => `${asset(`/assets/work/${file}`)} ${w}w`), `${asset(src)} ${width}w`].join(', ')}
-      sizes={SIZES[j.kind]}
+      sizes={sizes}
       width={width}
       height={height}
       alt={alt}
@@ -52,7 +54,7 @@ export default function WorkCards({ lang, t, level = 3, morph = false, first = f
         const card = (
           <>
             <div className={wide ? 'shrink-0 lg:w-[350px] lg:pb-9' : ''}>
-              <H className="display m-0 text-[clamp(1.6rem,2.5vw,2.15rem)] leading-[1.1] font-extrabold tracking-[-0.02em] wd-display rtl:leading-[1.45] rtl:tracking-normal">
+              <H className={`${CARD_TITLE} text-[clamp(1.6rem,2.5vw,2.15rem)]`}>
                 <Name>{c.name}</Name>
               </H>
               <p className="m-0 mt-2 max-w-[48ch]">{c.done}</p>
@@ -93,6 +95,48 @@ export default function WorkCards({ lang, t, level = 3, morph = false, first = f
         ) : (
           <article key={j.id} className={className}>
             {card}
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
+// The home page's examples: the same jobs, smaller and side by side, each
+// opening the exhibit further down the page where it can be used. The order is
+// the page's own, with the software between the two websites.
+const EXAMPLES = [
+  { id: 'ellinSite', opens: { href: '#websites', 'data-site': 'ellin' } },
+  { id: 'qasa', opens: { href: '#pos' } },
+  { id: 'bvSite', opens: { href: '#websites', 'data-site': 'bv' } },
+];
+
+export function ExampleCards({ lang, t }) {
+  return (
+    <div className="grid gap-5 lg:grid-cols-3">
+      {EXAMPLES.map(({ id, opens }) => {
+        const j = job(id);
+        return (
+          <article key={id} className={`ground ${j.ground} flex flex-col overflow-hidden rounded-card px-5 pt-6 sm:px-7 sm:pt-7`}>
+            <h3 className={`${CARD_TITLE} text-[1.5rem]`}>
+              <Name>{t.jobs[id].name}</Name>
+            </h3>
+            <p className="m-0 mt-2 text-pretty">{t.examples.cards[id]}</p>
+            <TextLink {...opens} className="mt-1 min-w-11 self-start">
+              {t.examples.open}
+              <span className="sr-only">: {t.jobs[id].name}</span>
+            </TextLink>
+            <div className="mt-auto pt-5">
+              <div className="h-[220px] overflow-hidden rounded-t-part shadow-(--shadow-device) sm:h-auto">
+                <Picture
+                  j={j}
+                  lang={lang}
+                  alt={t.jobs[id].alt}
+                  sizes="(min-width: 1024px) 480px, 90vw"
+                  className="block h-full w-full object-cover sm:h-auto ltr:object-[0_0] rtl:object-[100%_0]"
+                />
+              </div>
+            </div>
           </article>
         );
       })}

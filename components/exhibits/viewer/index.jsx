@@ -3,7 +3,7 @@ import ViewerIsland from './ViewerIsland';
 import ViewerView from './ViewerView';
 import { SITES } from './sites';
 
-// The site viewer (the laptop's exhibit): two real client sites in a browser
+// The site viewer: two real client sites in a browser
 // window, switched between English, Arabic and Kurdish and between a desktop
 // and a phone, with the facts about each marked on its page.
 //

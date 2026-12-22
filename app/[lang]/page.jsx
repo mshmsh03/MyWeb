@@ -21,7 +21,7 @@ function jsonLd(lang) {
       name: 'Tishk International University',
       address: { '@type': 'PostalAddress', addressLocality: 'Erbil', addressCountry: 'IQ' },
     },
-    knowsAbout: ['Web development', 'Point-of-sale software'],
+    knowsAbout: ['Computer engineering', 'Web development', 'Business software'],
     inLanguage: SITE[lang].hreflang,
     mainEntityOfPage: url,
   };

@@ -15,7 +15,7 @@ import { effectsOn, setEffects } from '../MotionRoot';
 // through the items and back to the field, Home and End jump to either end;
 // Esc closes.
 
-const GROUPS = ['pages', 'services', 'language', 'contact', 'settings'];
+const GROUPS = ['pages', 'examples', 'language', 'contact', 'settings'];
 
 // So a visitor can type a language's English name in any language's menu.
 const LANG_TERMS = { en: 'english', ar: 'arabic', ku: 'kurdish sorani' };
@@ -80,12 +80,12 @@ export default function CommandMenu({ lang, words, open, onClose }) {
         current: page === path,
         terms: page.replace('/', ' '),
       })),
-      ...words.exhibits.map(({ id: exhibit, label }) => ({
-        key: `exhibit-${exhibit}`,
-        group: 'services',
+      ...words.sections.map(({ id: section, group, label }) => ({
+        key: `section-${section}`,
+        group,
         label,
-        exhibit,
-        terms: exhibit === 'pos' ? 'pos point of sale till' : exhibit,
+        section,
+        terms: section === 'pos' ? 'pos point of sale till qasa' : section,
       })),
       ...LANGS.map((l) => ({
         key: `lang-${l}`,
@@ -103,7 +103,7 @@ export default function CommandMenu({ lang, words, open, onClose }) {
 
   const heading = {
     pages: words.groups.pages,
-    services: words.groups.services,
+    examples: words.groups.examples,
     language: words.language,
     contact: words.contact,
     settings: words.groups.settings,
@@ -120,14 +120,13 @@ export default function CommandMenu({ lang, words, open, onClose }) {
   const close = () => dialog.current?.close();
 
   // A section of the home page. Already there, the menu brings it up and its
-  // heading takes focus, as a device's Try it does; from another
-  // page the link goes to it.
-  const toExhibit = (e, exhibit) => {
-    const section = document.getElementById(exhibit);
+  // heading takes focus; from another page the link goes to it.
+  const toSection = (e, id) => {
+    const section = document.getElementById(id);
     close();
     if (!section) return;
     e.preventDefault();
-    history.pushState(null, '', `#${exhibit}`);
+    history.pushState(null, '', `#${id}`);
     section.scrollIntoView({ block: 'start' });
     section.querySelector('h2')?.focus({ preventScroll: true });
   };
@@ -182,9 +181,9 @@ export default function CommandMenu({ lang, words, open, onClose }) {
         </Link>
       );
     }
-    if (it.exhibit) {
+    if (it.section) {
       return (
-        <Link data-item className="cm-item" href={`${pagePath(lang, 'index')}#${it.exhibit}`} prefetch={false} onClick={(e) => toExhibit(e, it.exhibit)}>
+        <Link data-item className="cm-item" href={`${pagePath(lang, 'index')}#${it.section}`} prefetch={false} onClick={(e) => toSection(e, it.section)}>
           <span>{it.label}</span>
         </Link>
       );

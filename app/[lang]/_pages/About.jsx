@@ -1,11 +1,8 @@
 import { NAME, pagePath } from '@/lib/site-data';
+import { CLIENTS } from '@/lib/clients';
 import RequestBuilder from '@/components/RequestBuilder';
 import { Band, Icon, Name, PageTitle, TextLink } from '@/components/sections';
 import './about.css';
-
-// The clients named in the work, in the order they first appear. Read from
-// the copy rather than typed again, so this row cannot drift from the list.
-const CLIENT_JOBS = ['ellinSite', 'bvSite', 'chrispySite', 'krofi'];
 
 // The facts about him, laid out as the specification plate on the back of a
 // device: a light plate of label-and-value rows, riveted to a pale back
@@ -15,14 +12,14 @@ export default function About({ lang, t }) {
   const rows = [
     ...t.about.rows,
     [
-      t.about.clients,
+      t.clients.title,
       <>
         {/* Each name is isolated, so Latin names keep their place in an
             Arabic or Kurdish list. */}
-        {CLIENT_JOBS.map((id, i) => (
+        {CLIENTS.map(({ id }, i) => (
           <span key={id}>
             {i ? t.ticket.message.join : null}
-            <Name>{t.jobs[id].name}</Name>
+            <Name>{t.clients.items[id].name}</Name>
           </span>
         ))}
         <br />

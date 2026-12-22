@@ -97,11 +97,9 @@ export default function ViewerView({
         />
       </div>
 
-      {/* The browser window. `data-frame` is what the laptop's screen grows
-          into when the laptop is opened on the first screen. */}
+      {/* The browser window. */}
       <div
         ref={frameRef}
-        data-frame
         data-size={size}
         data-resizing={resizing ? '' : undefined}
         data-swapping={under ? '' : undefined}

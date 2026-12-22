@@ -7,8 +7,9 @@ import ViewerView from './ViewerView';
 import { LANGS, SITES, shotSrc, site } from './sites';
 
 // The working site viewer. It opens as the static version is drawn, Ellin
-// Company on a desktop in the page's language, then the visitor switches
-// site, language and size, and opens the marks.
+// Company on a desktop in the page's language (or `firstSite`, when a link
+// asked for the other one), then the visitor switches site, language and size,
+// and opens the marks.
 const RESIZE_MS = 420;
 // --ease-out-quart: a resize this long reads as a snap on the steeper expo.
 const EASE_OUT = 'cubic-bezier(0.25, 1, 0.5, 1)';
@@ -26,8 +27,8 @@ function warm(src) {
   img.src = src;
 }
 
-export default function ViewerLive({ lang, copy, requestHref }) {
-  const [siteId, setSiteId] = useState(SITES[0].id);
+export default function ViewerLive({ lang, copy, requestHref, firstSite = SITES[0].id }) {
+  const [siteId, setSiteId] = useState(firstSite);
   const [shotLang, setShotLang] = useState(lang);
   const [size, setSize] = useState('desktop');
   const [open, setOpen] = useState(null);

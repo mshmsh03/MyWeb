@@ -1,0 +1,136 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE BLOCKS
+
+   Boxes built from ordinary elements with CSS 3D transforms: the set on the
+   first screen (Blocks.jsx) and the ones that carry the clients' logos
+   (../Clients.jsx).
+
+   Coordinates follow CSS: x to the right, y down, z toward the viewer. The
+   origin is the middle of the set's footprint on the floor. Whatever shows
+   them sets --s (the scale), --pitch and --turn (how they stand), and --dir
+   (-1 in right-to-left, which mirrors them).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.dev {
+  position: absolute;
+  left: 50%;
+  bottom: var(--floor);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: scale3d(var(--s), var(--s), var(--s));
+}
+.dev-pose {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--pitch) + var(--tilt-x, 0deg)))
+    rotateY(calc(var(--turn) * var(--dir) + var(--tilt-y, 0deg)));
+}
+
+/* The soft shadow the set leaves, lying flat on the floor. */
+.contact {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--sw, 470px);
+  height: var(--sd, 330px);
+  transform-origin: 0 0;
+  transform: translate3d(calc(var(--sw, 470px) / -2), 0, calc(var(--sd, 330px) / -2)) rotateX(90deg);
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--drop) / calc(0.62 * var(--drop-k))),
+    rgb(var(--drop) / calc(0.32 * var(--drop-k))) 55%,
+    transparent
+  );
+}
+
+/* A block is a cube of 100px, standing on its own origin and scaled to size
+   (place() in shapes.js). Its faces are plain colour, so scaling them costs
+   nothing and never blurs. The back and the underside are never seen. */
+.bk {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  transform: var(--idea);
+}
+.bk > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100px;
+  height: 100px;
+  transform-origin: 0 0;
+  backface-visibility: hidden;
+}
+.bk > .ft {
+  transform: translate3d(-50px, -100px, 50px);
+  background: var(--front);
+}
+.bk > .tp {
+  transform: translate3d(-50px, -100px, -50px) rotateX(90deg);
+  background: var(--top);
+}
+.bk > .rt {
+  transform: translate3d(50px, -100px, 50px) rotateY(90deg);
+  background: var(--side);
+}
+.bk > .lt {
+  transform: translate3d(-50px, -100px, -50px) rotateY(-90deg);
+  background: var(--side);
+}
+
+/* Lit from above: the top catches the most light, the sides the least. */
+.bk-w { --front: #eceeeb; --top: #fbfcfa; --side: #dfe3df; }
+.bk-p { --front: #fbfcfa; --top: #ffffff; --side: #e6eae6; }
+.bk-k { --front: #1b2224; --top: #2f3a3d; --side: #14191a; }
+.bk-m { --front: #cfe3da; --top: #dfece6; --side: #bed1c9; }
+.bk-b { --front: #7fb8d6; --top: #a5cde2; --side: #75aac5; }
+.bk-o { --front: #ff6a2b; --top: #ff976b; --side: #ea6329; }
+.bk-s { --front: #f4d925; --top: #f7e466; --side: #e0c824; }
+.bk-g { --front: #37ab7e; --top: #73c4a5; --side: #349e75; }
+
+/* ---------- What they are built into ---------- */
+
+/* The large set follows the choice in the strip; a small one has its shape
+   named round it. --idea is what a set is when nothing else is asked for. */
+.showroom:has([value='found']:checked) .show-stage .bk,
+[data-shape='found'] .bk { transform: var(--found); }
+.showroom:has([value='sell']:checked) .show-stage .bk,
+[data-shape='sell'] .bk { transform: var(--sell); }
+.showroom:has([value='track']:checked) .show-stage .bk,
+[data-shape='track'] .bk { transform: var(--track); }
+.showroom:has([value='explain']:checked) .show-stage .bk,
+[data-shape='explain'] .bk { transform: var(--explain); }
+
+/* Loose on the yellow ground, the yellow blocks would be lost. */
+:is(.showroom:has([value='idea']:checked) .show-stage, [data-shape='idea']) [data-on-yellow='b'] { --front: #7fb8d6; --top: #a5cde2; --side: #75aac5; }
+:is(.showroom:has([value='idea']:checked) .show-stage, [data-shape='idea']) [data-on-yellow='p'] { --front: #fbfcfa; --top: #ffffff; --side: #e6eae6; }
+:is(.showroom:has([value='idea']:checked) .show-stage, [data-shape='idea']) [data-on-yellow='o'] { --front: #ff6a2b; --top: #ff976b; --side: #ea6329; }
+
+/* ---------- Motion ---------- */
+
+/* The blocks fly to their new places, each a moment after the one before. */
+[data-motion='on'] .show-stage .bk {
+  transition: transform 620ms cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+[data-motion='on'] .show-stage .bk:nth-child(3n) {
+  transition-delay: 40ms;
+}
+[data-motion='on'] .show-stage .bk:nth-child(3n + 1) {
+  transition-delay: 80ms;
+}
+[data-motion='on'] .show-stage [data-on-yellow] > span {
+  transition: background-color 320ms var(--ease-out-quart);
+}
+/* The set is put down when it is first drawn. The drop starts from a starting
+   style, so switching Effects on later does not drop it again. */
+[data-motion='on'] .show-stage .dev {
+  transition: translate 480ms var(--ease-set-down);
+}
+@starting-style {
+  [data-motion='on'] .show-stage .dev {
+    translate: 0 -34px;
+  }
+}
