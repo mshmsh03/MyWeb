@@ -127,7 +127,7 @@ export function ExampleCards({ lang, t }) {
               <span className="sr-only">: {t.jobs[id].name}</span>
             </TextLink>
             <div className="mt-auto pt-5">
-              <div className="h-[220px] overflow-hidden rounded-t-part shadow-(--shadow-device) sm:h-auto">
+              <div className="h-[220px] overflow-hidden rounded-t-part shadow-(--shadow-device) sm:h-auto lg:aspect-[1200/572]">
                 <Picture
                   j={j}
                   lang={lang}
