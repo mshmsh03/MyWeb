@@ -2,7 +2,9 @@
 
 ## Hardware repair removed, client pictures renewed (2026-12-22)
 
-- On the branch `remove-hardware`, not published until the owner says so.
+- Published from `main` on 2026-12-22, on the owner's word. To go back to the
+  version before it: `git revert --no-edit b02e6f1..HEAD` (with no other work
+  on top), then push `main`.
 - What went and why: `docs/decisions.md`. Wherever this file says three devices
   or teardown below, read two, and none.
 - Both client sites had changed since October, so their 12 screenshots were
