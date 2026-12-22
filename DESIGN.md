@@ -1,6 +1,6 @@
 ---
 name: Mustafa Deari Ahmed
-description: The Showroom. One device at a time stands in front of the name, on a ground of its own colour, and each service keeps that colour through the site.
+description: The Showroom. One set of blocks stands in front of the name and turns into what the visitor needs, on a ground whose colour changes with it.
 colors:
   paper: "#f7f8f5"
   sun: "#f4d925"
@@ -8,6 +8,8 @@ colors:
   orange: "#ff6a2b"
   orange-floor: "#f25d1f"
   mint: "#cfe3da"
+  green: "#37ab7e"
+  green-floor: "#309c72"
   ink: "#14191a"
   ink-soft: "#4a5753"
   action: "#14191a"
@@ -23,16 +25,17 @@ rounded:
 
 ## Overview
 
-**The Showroom.** The first screen works like choosing a car: the name fills the width, one large device stands in front of it, and a strip along the foot chooses between two. Choosing one changes the device, the words, and the colour of the whole screen. Each service keeps its colour down the page, where its working exhibit stands on it.
+**The Showroom.** The name fills the width and one set of eighteen blocks stands in front of it. A strip along the foot asks what the visitor needs. Each answer builds the same blocks into something else (a page, a till, a chart, a leaflet) and changes the words and the colour of the whole screen. The clients, the work examples and the request follow below.
 
-- One device at a time, large. Never a row of small ones as the main picture.
+- One thing at a time, large. The small ones in the strip only say what a choice will build.
+- The same blocks every time. A shape never adds, hides or repaints one (the three yellow ones take another colour while they are loose on yellow, where they would be lost).
 - Colour is the ground, not decoration: a section is one flat colour from edge to edge.
-- Devices are pale, built from ordinary elements with CSS 3D transforms, and their screens are real HTML.
+- Blocks are plain colour, built from ordinary elements with CSS 3D transforms. Devices further down are pale, and their screens are real HTML.
 - Work is shown as large pictures of the work.
 - One ink, graphite, on every ground. The one filled action is graphite with white text.
-- Every device ends in a request the visitor sends from their own phone.
+- Every need ends in a request the visitor sends from their own phone.
 
-Chosen by the owner on 2026-12-22 from three drawn directions (`docs/decisions.md`). It replaced "The Bench", a green cutting mat with a lamp.
+Chosen by the owner on 2026-12-22 from drawn directions, first the Showroom, then its blocks (`docs/decisions.md`). It replaced "The Bench", a green cutting mat with a lamp.
 
 ## Colour
 
@@ -40,10 +43,11 @@ A section names its ground with a class (`app/globals.css`); everything inside t
 
 | Ground | Used for | Ink | Soft ink | Ink on its floor |
 |---|---|---|---|---|
-| paper `#f7f8f5` (no class) | Projects, plain bands | 16.6 | 7.1 | 15.2 |
-| `.on-sun` `#f4d925` | Websites; About; 404 and offline | 12.5 | 7.7 | 10.8 |
-| `.on-orange` `#ff6a2b` | Point of sale; the Qasa page | 6.2 | 5.9 | 5.4 |
-| `.on-mint` `#cfe3da` | The request; Contact | 13.2 | 7.0 | 11.8 |
+| paper `#f7f8f5` (no class) | Clients, Work examples, Projects, plain bands | 16.6 | 7.1 | 15.2 |
+| `.on-sun` `#f4d925` | An idea, and explaining; About; 404 and offline | 12.5 | 7.7 | 10.8 |
+| `.on-green` `#37ab7e` | Being found; the site viewer | 6.2 | 5.8 | 5.2 |
+| `.on-orange` `#ff6a2b` | Selling; the live till; the Qasa page | 6.2 | 5.9 | 5.4 |
+| `.on-mint` `#cfe3da` | Keeping track; the request; Contact | 13.2 | 7.0 | 11.8 |
 
 The numbers are computed contrast ratios; text needs 4.5. Each ground also sets a floor (one shade down, what a device stands on), a line, a soft ink and the tint of its shadows. `.ground` paints the colour; the `.on-*` class chooses it.
 
@@ -51,7 +55,9 @@ Device colours do not change with the ground: `graphite`, `signal` (orange, insi
 
 **The Whole Ground Rule.** A colour covers a section or a card, never a stripe, a badge or a glow. No gradients on a ground.
 
-**The Service Colour Rule.** Yellow is websites, orange is point of sale, everywhere they appear. A new service needs a new ground, with its contrast computed first. The green that was hardware's until 2026-12-22 (`#37ab7e`, floor `#309c72`, ink 6.2, soft ink `#0d211a` 5.8) is free.
+**The Need Colour Rule.** On the first screen a colour belongs to a need, and an exhibit stands on the colour of the need it answers: the site viewer on green, the till on orange. Work cards take any of the four, no two alike side by side. A new ground needs its contrast computed first.
+
+**The Block Colours** are named in `components/showroom/blocks.css`: white, paper, graphite, mint, blue, orange, yellow and green, each with a lighter top and a darker side.
 
 ## Typography
 
@@ -71,7 +77,7 @@ Archivo with its width axis for Latin; IBM Plex Mono for money on the till only;
 
 The column is at most 1312px, with gutters of 20px, 32px from 640px and 64px from 1024px. Bands have 64px above and below, 96px from 640px. Spacing is logical, so the page mirrors under right-to-left; the devices turn toward the reading direction.
 
-**The first screen** is one grid (`components/showroom/showroom.css`). On a phone it is a column: name, device, strip, words, two buttons. From 1024px the words stand on the reading side, the buttons on the other, and the strip runs along the foot, inside the height of the window.
+**The first screen** is one grid (`components/showroom/showroom.css`). On a phone it is a column: name, blocks, strip, words, two buttons, and the choices are words that wrap. From 1024px the words stand on the reading side, the buttons on the other, and the strip runs along the foot, inside the height of the window; from 1280px each choice shows, small, what it builds.
 
 **The header** has no ground of its own: the page's first section runs up behind it, so the first `section` of a page must carry the page's colour. It is one row from 768px and two on a phone, and it scrolls away. Search, the languages and Effects are in the command menu (the search button or Ctrl+K).
 
@@ -80,17 +86,19 @@ The column is at most 1312px, with gutters of 20px, 32px from 640px and 64px fro
 - **Buttons:** 52px tall, radius 8px. `fill` is graphite with white text, one per group; `outline` is a 2px inset line.
 - **Text links:** 2px underline that thickens to 4px on hover.
 - **Chips and choices:** outlined in ink; chosen is filled graphite with a tick.
-- **The strip:** a radio group, so arrow keys work and it needs no script. The device on show has the graphite tile. `:has()` turns the choice into the ground and the device; without `:has()` the first device stays and the strip is hidden.
-- **Work cards** (`components/WorkCards.jsx`): one per job with a real picture, on a ground, radius 14px, the picture running off the foot of the card. Jobs without a picture are lines in a ruled list on Projects.
-- **Exhibits:** the site viewer and the till, each in a pale shell on its service's ground. Each loads its code only when it is near the screen.
+- **The strip:** a radio group, so arrow keys work and it needs no script. The one chosen has the graphite tile. `:has()` turns the choice into the ground, the shape of the blocks and the words; without `:has()` the first stays and the strip is hidden.
+- **The blocks** (`components/showroom/shapes.js`): every shape is a list of eighteen places in one order. A new shape needs its places there, its words in the three copy files, a line in `lib/needs.js` and a selector in `showroom.css` and `blocks.css`; `npm test` checks the first three.
+- **Clients** (`components/Clients.jsx`): each logo as the client made it, on the white front of a block, the name and the work under it. Never redrawn or recoloured.
+- **Work cards** (`components/WorkCards.jsx`): one per job with a real picture, on a ground, radius 14px, the picture running off the foot of the card. Smaller and three in a row on Home, where each opens its exhibit. Jobs without a picture are lines in a ruled list.
+- **Exhibits:** the site viewer and the till, each in a pale shell on its own ground. Each loads its code only when it is near the screen.
 - **Request:** a form on mint beside a phone that shows the message as it is written.
 - **Focus:** a 3px graphite ring on every control; white on the dark footer. The page jumps to a control reached by keyboard and glides only for a mouse or a finger.
 
-Shadows belong to devices and pictures only, tinted by the ground (`--shadow-device`). Cards and sections are flat.
+Shadows belong to blocks, devices and pictures only, tinted by the ground (`--shadow-device`). Cards and sections are flat.
 
 ## Motion
 
-Choosing a device turns it round to face the reader as it is set down (500ms) while the ground changes (320ms). Opening one grows its screen into the exhibit below (View Transitions, 460ms). Under a mouse the device tilts at most 5 degrees up and down and 16 side to side, on a spring that stops when it settles. Nothing loops and nothing runs while the visitor is still.
+Choosing a need flies the blocks to their new places (620ms, a few of them a moment later) while the ground changes (320ms). Only `transform` moves, so a budget phone can keep up. Under a mouse the blocks tilt at most 5 degrees up and down and 16 side to side, on a spring that stops when it settles. Going between a project and its page carries its screen across (View Transitions, 460ms). Nothing loops and nothing runs while the visitor is still.
 
 Every animation hangs off `html[data-motion="on"]`. An inline script in the head sets it before first paint: on, unless the system asks for reduced motion or the visitor has switched Effects off (the stored choice wins over the system setting either way). If the page has not hydrated within eight seconds, it is switched off; if the bundle then does arrive, `MotionRoot` switches it back as the visitor has it (nothing replays, because what moves when first drawn has already been drawn). No script, a failed bundle, reduced motion and Effects off all give the same page, complete and still. Effects in the command menu switches it by hand; `MotionRoot` follows a change of the system setting live unless the visitor has chosen.
 
@@ -102,14 +110,14 @@ Every animation hangs off `html[data-motion="on"]`. An inline script in the head
 - **Do** keep English, Arabic and Kurdish in step: the same sections, rows and order in each.
 - **Do** keep the home page under 200KB of compressed JavaScript.
 - **Don't** add a second filled action colour, a loop, a light or dark switch, or a pattern on a ground.
-- **Don't** give a shadow to anything that is not a device or a picture.
+- **Don't** give a shadow to anything that is not a block, a device or a picture.
 
 ### Content and limits
 
 The owner's standing content rules. They are design constraints here, not preferences.
 - **Don't** put a status on a project: no "live", "shipped", version numbers or "in progress".
 - **Don't** show a location for the owner, a dated timeline, courses or certificates, a skills list, technology tags, a GitHub link or a "designer" label.
-- **Don't** offer a Network Setup service.
+- **Don't** offer a Network Setup service, or sort the work into websites and point of sale.
 - **Don't** mention the Prayer Times app, the WebMCP till, GarageLog, Diyari, Steam Demo Remover or Al Rwad.
 - **Don't** present Qasa POS as a client's product: it is a sample of what can be built for a client, and Chrispy POS is the client version of it.
 - **Don't** invent facts, numbers, testimonials or pictures. A job gets a picture only when a real one is in the repository.
@@ -127,7 +135,8 @@ The limits the build stays inside.
 |---|---|
 | Colours, grounds, fonts, radius, easing, the column, the view transitions | `app/globals.css` |
 | Font loading; the inline script that sets `data-motion` before first paint | `app/[lang]/layout.jsx` |
-| The first screen; the devices | `components/showroom/` |
+| The first screen; the blocks and their shapes | `components/showroom/` |
+| What the first screen offers; the clients | `lib/needs.js`; `lib/clients.js`, `components/Clients.jsx` |
 | Links, buttons, bands, headings, ruled lists, device screens | `components/sections.jsx` |
 | Work cards | `components/WorkCards.jsx`, `lib/jobs.js` |
 | The exhibits, each with its own CSS | `components/exhibits/*/` |

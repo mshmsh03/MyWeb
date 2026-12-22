@@ -3,6 +3,41 @@
 Read this before proposing a new look or bringing back something listed under
 Declined.
 
+## 2026-12-22: not only websites and tills ("Same blocks")
+
+**Question.** The owner does not want the site to sort the work into websites
+and point of sale: he is a computer engineer who does many things. How should
+the first screen say that, still in 3D, with the finished work kept for work
+examples?
+
+**Options shown, as pictures.**
+- A, Open it up: one object that comes apart into the layers of a job.
+- B, Same blocks: one set of blocks that turns into whatever is needed.
+- C, The street: a small street where each building is a kind of work.
+
+**Pick.** B, by the owner. The clients' logos were his request.
+
+**Why.** The same eighteen blocks becoming a page, a till, a chart or a leaflet
+says it without a sentence: what changes is the problem, not the person. The
+strip asks what the visitor needs, in their words, not what the service is
+called.
+
+**What follows from it.**
+- Five needs: an idea, get found, sell, keep track, explain. They are one list
+  (`lib/needs.js`) that the first screen, the blocks and the request builder
+  share, and a test keeps them in step.
+- The laptop and the till left the first screen. The site viewer and the
+  working till stay on the page as work examples, named by what the visitor
+  does with them, not as services.
+- Green is back, for being found. A colour now belongs to a need.
+- Opening a device used to grow its screen into its exhibit. There is no such
+  device any more, so that transition went.
+- A Clients section shows five logos: Ellin Company, Bright Volition, Chrispy,
+  Krofi and War Pharmacy, each from the client's own file.
+
+**Revisit when** a client asks not to be shown, a need is added (the strip has
+room for five on a desktop), or more jobs have real pictures.
+
 ## 2026-12-22: hardware repair removed
 
 **Decision.** The site no longer offers hardware repair, by the owner: it is
@@ -15,9 +50,7 @@ the link pictures. The role line says "Computer Engineering Student", without
 "Software & Hardware". The "Why" line on About still names hardware internals:
 it is about interest, not a service.
 
-**Revisit when** a third service is added. The strip is two columns
-(`.show-pick` in `components/showroom/showroom.css`). The teardown is in git
-before this change.
+The teardown is in git before this change.
 
 ## 2026-12-22: client names in Arabic and Kurdish
 
@@ -55,3 +88,5 @@ and a colour per service tells the visitor where they are.
 - 2026-10-08: the terminal look, and the "job tickets" look (too simple).
 - 2026-12-22: B and C of the Showroom's three directions.
 - 2026-12-22: hardware repair as a service.
+- 2026-12-22: the work sorted into websites and point of sale.
+- 2026-12-22: A (Open it up) and C (The street) of the general first screen.

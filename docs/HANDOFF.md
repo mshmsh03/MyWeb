@@ -1,5 +1,37 @@
 # Handoff
 
+## Blocks, clients and work examples (2026-12-22): on a branch, not published
+
+- Branch `general-blocks`, from `main` at `fb79109`. Publishing it is the
+  owner's call: merge into `main` and push. To go back afterwards:
+  `git revert --no-edit fb79109..HEAD` (with no other work on top), then push.
+- What it is: `DESIGN.md`. Why, and what was turned down: `docs/decisions.md`.
+- The laptop and the till are gone from the first screen, with the transition
+  that opened them. Where the text below speaks of a device on the first
+  screen, read the blocks. The site viewer and the live till are unchanged,
+  except that a link with `data-site` opens the viewer on that site.
+- War Pharmacy is on the site for the first time, as a client logo. Check that
+  each client is happy to be shown before publishing.
+
+**Checked.** 44 tests (12 new: the shapes, the three languages in step, the
+needs, the clients' files and the search menu), the build, 176/177/178KB of
+JavaScript on the home page (en/ar/ku) of 200KB. Every link, Tab stop and
+automatic accessibility rule with no failure on home (en, ar, ku), Projects
+(ku), Contact (ar), About (en) and the Qasa page (en). By script in Chrome: all
+five needs, the request each one fills in, the cards opening the right client
+site, the search menu, a sale on the till. Looked at in Chrome: home at 320,
+360, 390, 768, 1024, 1280, 1366 and 1440px across the three languages, and
+without script. On an emulated slow phone (4x slower processor, 1.6Mbit) the
+largest thing on the first screen was drawn at 2.6 and 2.9s, against 3.0 and
+3.3s for the version then live; the two were on different hosts, so read it as
+no slower, not as a measured gain.
+
+**Not checked.** Firefox, Safari, a real phone, a screen reader by ear.
+
+**New wording for the owner to read:** `showroom`, `clients`, `examples`,
+`ticket.jobs`, `contact.send`, the "What I do" row and `preview` in each copy
+file, and the page descriptions in `lib/site-data.js`.
+
 ## Hardware repair removed, client pictures renewed (2026-12-22)
 
 - Published from `main` on 2026-12-22, on the owner's word. To go back to the
