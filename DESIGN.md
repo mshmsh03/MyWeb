@@ -88,7 +88,7 @@ The column is at most 1312px, with gutters of 20px, 32px from 640px and 64px fro
 - **Chips and choices:** outlined in ink; chosen is filled graphite with a tick.
 - **The strip:** a radio group, so arrow keys work and it needs no script. The one chosen has the graphite tile. `:has()` turns the choice into the ground, the shape of the blocks and the words; without `:has()` the first stays and the strip is hidden.
 - **The blocks** (`components/showroom/shapes.js`): every shape is a list of eighteen places in one order. A new shape needs its places there, its words in the three copy files, a line in `lib/needs.js` and a selector in `showroom.css` and `blocks.css`; `npm test` checks the first three.
-- **Clients** (`components/Clients.jsx`): each logo as the client made it, on the white front of a block, the name and the work under it. Never redrawn or recoloured.
+- **Clients** (`components/Clients.jsx`): each logo in the client's own shape and colours, on the white front of a block, the name and the work under it. Never restyled to match the site.
 - **Work cards** (`components/WorkCards.jsx`): one per job with a real picture, on a ground, radius 14px, the picture running off the foot of the card. Smaller and three in a row on Home, where each opens its exhibit. Jobs without a picture are lines in a ruled list.
 - **Exhibits:** the site viewer and the till, each in a pale shell on its own ground. Each loads its code only when it is near the screen.
 - **Request:** a form on mint beside a phone that shows the message as it is written.

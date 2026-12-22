@@ -33,7 +33,8 @@ called.
 - Opening a device used to grow its screen into its exhibit. There is no such
   device any more, so that transition went.
 - A Clients section shows five logos: Ellin Company, Bright Volition, Chrispy,
-  Krofi and War Pharmacy, each from the client's own file.
+  Krofi and War Pharmacy. Four are the clients' own files; War Pharmacy's is
+  the vector redrawn from their small copy in October, the one in their till.
 
 **Revisit when** a client asks not to be shown, a need is added (the strip has
 room for five on a desktop), or more jobs have real pictures.
