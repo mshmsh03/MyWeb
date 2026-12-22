@@ -1,17 +1,18 @@
 # Handoff
 
-## Blocks, clients and work examples (2026-12-22): on a branch, not published
+## Blocks, clients and work examples (2026-12-22)
 
-- Branch `general-blocks`, from `main` at `fb79109`. Publishing it is the
-  owner's call: merge into `main` and push. To go back afterwards:
-  `git revert --no-edit fb79109..HEAD` (with no other work on top), then push.
+- Published from `main` on 2026-12-22, on the owner's word. To go back to the
+  version before it: `git revert --no-edit fb79109..HEAD` (with no other work
+  on top), then push `main`.
 - What it is: `DESIGN.md`. Why, and what was turned down: `docs/decisions.md`.
 - The laptop and the till are gone from the first screen, with the transition
   that opened them. Where the text below speaks of a device on the first
   screen, read the blocks. The site viewer and the live till are unchanged,
   except that a link with `data-site` opens the viewer on that site.
-- War Pharmacy is on the site for the first time, as a client logo. Check that
-  each client is happy to be shown before publishing.
+- War Pharmacy is on the site for the first time, as a client logo. If a client
+  asks not to be shown, take the entry out of `lib/clients.js` and
+  `clients.items` in the three copy files.
 
 **Checked.** 44 tests (12 new: the shapes, the three languages in step, the
 needs, the clients' files and the search menu), the build, 176/177/178KB of
