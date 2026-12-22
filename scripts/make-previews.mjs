@@ -1,7 +1,7 @@
 // Makes the link-preview pictures in public/assets/preview/: one per page and
 // language, 1200×630, the size WhatsApp, Telegram, Facebook and X all crop
 // from. Each is a photograph of the site's own first screen (the name and the
-// two devices) with the page's name in place of the role, so the picture
+// blocks) with the page's name in place of the role, so the picture
 // cannot drift from what the site really looks like.
 //
 // The pictures are committed; the deploy build does not make them, because it
@@ -25,7 +25,7 @@ const DEST = 'public';
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '/MyWeb';
 const W = 1200;
 const H = 630;
-// JPEG at this quality keeps each picture between 80KB and 95KB; WhatsApp drops a
+// JPEG at this quality keeps each picture under 60KB; WhatsApp drops a
 // preview picture over about 300KB.
 const QUALITY = 82;
 
@@ -141,28 +141,29 @@ const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
 const { sessionId: s } = await send('Target.attachToTarget', { targetId, flatten: true });
 await send('Page.enable', {}, s);
 await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false }, s);
-// Motion off, so every device is at rest in its set pose.
+// Motion off, so the blocks are at rest.
 await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }, s);
 
-// Which device each page's picture shows; the home page shows the website.
-const DEVICE = { projects: 'websites', 'projects/qasa': 'pos', about: 'websites', contact: 'pos' };
+// What the blocks are built into on each page's picture (lib/needs.js); on the
+// home page's they are loose.
+const SHAPE = { projects: 'found', 'projects/qasa': 'sell', about: 'explain', contact: 'track' };
 
 // What turns the home page's first screen into the picture: the header, the
 // words and buttons and everything below go, the role line becomes the page's
-// name, and the strip of devices stays along the foot.
-async function compose(name, device) {
+// name, and the blocks stand on the floor.
+async function compose(name, shape) {
   // Wait for the page's script to take over (MotionRoot marks it), so React
   // does not redraw the screen after it has been changed here.
   for (let i = 0; i < 100 && document.documentElement.dataset.hydrated !== '1'; i++) {
     await new Promise((r) => setTimeout(r, 50));
   }
-  if (device) document.querySelector(`[name="on-show"][value="${device}"]`).click();
+  if (shape) document.querySelector(`[name="on-show"][value="${shape}"]`).click();
   const style = document.createElement('style');
   style.textContent = `
     header, a[href="#main"], footer, main > :not(.showroom), .show-say, .show-act { display: none !important; }
-    .show-grid { --s: 1.12 !important; min-height: 602px !important; }
+    .show-grid { --s: 0.92 !important; min-height: 602px !important; }
     .show-name { padding-top: 34px !important; }
-    .show-stage .dev { --floor: 94px !important; }
+    .show-stage .dev { --floor: 70px !important; }
     .show-role { font-size: ${name ? 40 : 27}px !important; font-weight: 800 !important; line-height: 1.25; }
     [dir='rtl'] .show-role { font-family: var(--font-kufi), sans-serif; }`;
   document.head.append(style);
@@ -202,7 +203,7 @@ for (const lang of LANGS) {
     const name = pageName(lang, page);
     const { exceptionDetails } = await send(
       'Runtime.evaluate',
-      { expression: `(${compose})(${JSON.stringify(name)}, ${JSON.stringify(DEVICE[page] ?? null)})`, awaitPromise: true },
+      { expression: `(${compose})(${JSON.stringify(name)}, ${JSON.stringify(SHAPE[page] ?? null)})`, awaitPromise: true },
       s,
     );
     if (exceptionDetails) throw new Error(`make-previews: ${lang}/${page}: ${exceptionDetails.exception?.description}`);
